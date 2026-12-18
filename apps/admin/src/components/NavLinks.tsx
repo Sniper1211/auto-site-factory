@@ -9,6 +9,7 @@ const ITEMS = [
   { href: '/projects', label: '网站项目' },
   { href: '/content', label: '内容' },
   { href: '/seo', label: 'SEO & GEO' },
+  { href: '/growth', label: '增长' },
   { href: '/automation', label: '自动化' },
 ];
 

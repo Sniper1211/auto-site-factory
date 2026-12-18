@@ -5,3 +5,4 @@ export * from './audit';
 export * from './policy';
 export * from './api';
 export * from './jobs';
+export * from './metrics';

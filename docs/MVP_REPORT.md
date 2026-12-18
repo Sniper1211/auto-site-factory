@@ -23,7 +23,7 @@ SEO Playbook（本地同构建）33 PASS / 7 WARN / **0 FAIL**，86/100；生产
 | M3 机会研究与项目架构 | ✅ | CSV 导入（去重、严格数值、provider/metrics_as_of）；mock rubric 评分子分加权；缺数据 insufficient_data；risk flag；Site Architect → SiteSpec；demo 6 词 → shortlist×4 / hold×1 / insufficient_data×1 |
 | M4 自动建站 | ✅ | 受控 `percentage-calculator` kit：**双语 18 页**（EN 9 + `/zh` ZH 9，home/tool/2 guides/about/contact/privacy/terms/changelog）+ 404 + sitemap/robots/llms.txt；三模式真实计算器（中英文 UI）；19 单测；24 E2E；生成器只写 sites/<slug> |
 | M5 审核与发布 | ✅（部分） | SEO/GEO/compliance 三审计真实运行；blocker 阻断 + 重审路径；release gate 纯函数 + DB 评估；build→audit→preview→E2E→ready 闭环；GitHub PR adapter；rollback handler；pause/resume；审计/部署/事件可追溯。**未做**：Vercel Git Integration 预览自动化和真实生产回滚演练（见 §5） |
-| M6 运营监控 | ⏳ 未开始 | 仅有 `metrics` 表、`health_check` job 骨架、`GET /health` |
+| M6 运营监控 | 🟡 部分 | 上线后指标导入 + 结果卡 + 增长看板已做；自动拉取连接器/定时采集未做 |
 | M7 多站点规模化 | ⏳ 未开始 | 全部设计预留 workspace_id；无自动 DNS/Vercel project 创建/计费 |
 
 ## 3. 实际验收数据
@@ -43,10 +43,10 @@ SEO Playbook（本地同构建）33 PASS / 7 WARN / **0 FAIL**，86/100；生产
 
 | 套件 | 结果 |
 |---|---|
-| `npm run test:unit` | 10 files / **138 passed**：
+| `npm run test:unit` | 11 files / **147 passed**：
   opportunity 权重/门槛/硬拒绝、状态机、shared（脱敏/SSRF/URL/时间）、CSV、audit gate/robots、
   contracts + prompt registry、providers（mock + HTTP retry）、site-kit、site calc 19 tests |
-| `npm run test:integration` | 4 files / **22 passed**：队列 lease/heartbeat/reclaim/attempts/backoff/idempotency/
+| `npm run test:integration` | 5 files / **25 passed**：队列 lease/heartbeat/reclaim/attempts/backoff/idempotency/
   active-singleton；状态机 DB 不变式；RLS 15 表 + GRANT + SET ROLE 拒绝 + workspace 隔离；
   全链路 pipeline (CSV→release_ready) + compliance block gate 翻红 |
 | `npm run test:e2e`（站点） | Playwright 桌面 + Pixel 7：**24 passed**（12 用例），覆盖三计算器、
@@ -80,6 +80,23 @@ SEO Playbook（本地同构建）33 PASS / 7 WARN / **0 FAIL**，86/100；生产
 - 全链路 demo 重新跑通：18 页、3 审计 100、E2E 24 passed、`release_ready`、gate allowed。
 - 线上站点已重新部署双语版并逐页验证；管理后台所用的 Neon 数据库也已重置并重跑双语版 demo（18 页页面清单）。
 
+## 3.5 第三轮：上线后真实数据闭环（Research P0）
+
+- `POST /api/v1/projects/:id/metrics`：JSON/CSV 指标导入（`metric_source, metric_name, metric_date, value, unit, dimension`），
+  唯一键 upsert；无数据不造数。
+- `computeProjectOutcome`：indexed URLs / search clicks·impressions·CTR / visits / AI referral visits / crawler hits per bot /
+  signals / warnings；`GET /projects/:id/outcome`、`GET /growth`、`GET /freshness`、`GET /keyword-clusters`。
+- Admin 新增 **增长** 页（`/growth`）：汇总卡、时效窗口、项目上线结果卡、手工指标 CSV 导入、同关键词项目；
+  项目详情页嵌入 Live Outcome 卡。
+- 关键词生命周期：`window_start / window_expire_at / seasonality / event_name / keyword_cluster / originality_notes`
+  （migration 0003，optional）；`computeFreshness` 五态；过期/临期 warning。
+- 同关键词闸门：第二次 convert 同 `primary_keyword` 默认 409 `DUPLICATE_KEYWORD`；显式 `allow_duplicate_keyword:true` 才放行；
+  brief 写 `keyword_cluster`。
+- 新审计 **SEO-026**：关键词 locale 基础语言 == `spec.primaryLocale` 基础语言（英文词+中文主站会阻断）。
+- 语言切换按钮：导航末尾的轻量 **EN / 中文** 文本切换（当前语言加粗、无胶囊/边框），模板级修改；
+  E2E/hreflang 选择器保持兼容。
+- 测试：unit **147**、integration **25**（新增 metrics/freshness/生命周期/同词冲突），E2E **24**，admin build 通过。
+
 ## 4. PRD §19.1 Definition of Done 对照
 
 | # | 条目 | 状态 | 备注 |
@@ -89,7 +106,7 @@ SEO Playbook（本地同构建）33 PASS / 7 WARN / **0 FAIL**，86/100；生产
 | 3 | 所有业务表 RLS + 权限测试 | ✅ | 15 表 + 5 tests（PGlite 真 SQL） |
 | 4 | 管理员登录；未授权 401/403 | ✅ | localStorage-free signed HttpOnly cookie；smoke 实测 401 |
 | 5 | CSV 导入、重复去重 | ✅ | demo 6 导入 / 0 skip；单测覆盖 |
-| 6 | 评分权重、缺数据、风险 | ✅ | 138 单测中 opportunity/score 15 项 |
+| 6 | 评分权重、缺数据、风险 | ✅ | 147 单测中 opportunity/score 15 项 |
 | 7 | 70+ 且完整才可转项目 | ✅ | schema superRefine + convert 服务端复核 |
 | 8 | 生成有效 SiteSpec | ✅ | Zod parse；9 pages；claims/evidences |
 | 9 | Astro 模板：首页 + 真实工具 | ✅ | 三模式计算器上线 |

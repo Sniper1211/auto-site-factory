@@ -248,13 +248,24 @@ details p { margin-top: 0.5rem; color: var(--muted); }
   html { scroll-behavior: auto; }
 }
 
-.lang-switch {
-  display: inline-block;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.1rem 0.55rem;
-  font-size: 0.82rem;
+.lang-toggle-item { display: inline-flex; align-items: center; }
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-left: 0.15rem;
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--line);
+  font-size: 0.76rem;
   font-weight: 600;
-  text-decoration: none;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: nowrap;
 }
-.lang-switch:hover { border-color: var(--brand); }
+.lang-option { color: var(--muted); text-decoration: none; }
+.lang-option.is-active { color: var(--ink); }
+.lang-option.lang-switch:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.lang-sep { color: #a9b6c9; font-weight: 400; }
+@media (max-width: 520px) {
+  .lang-toggle { border-left: 0; padding-left: 0; margin-left: 0; }
+}

@@ -17,6 +17,13 @@ export const KeywordImportItemSchema = z.object({
   business_model: z.array(z.string()).optional(),
   differentiation_notes: z.string().max(1000).optional(),
   evidence: z.array(z.record(z.string(), z.unknown())).optional(),
+  /** Lifecycle window: seasonality / launch-window support (all optional). */
+  window_start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  window_expire_at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  seasonality: z.string().max(80).optional(),
+  event_name: z.string().max(200).optional(),
+  keyword_cluster: z.string().max(200).optional(),
+  originality_notes: z.string().max(1000).optional(),
 });
 export type KeywordImportItem = z.infer<typeof KeywordImportItemSchema>;
 

@@ -8,6 +8,8 @@ export interface SeoAuditContext {
   spec: SiteSpec;
   config: ProjectConfig;
   http?: HttpProbeResult | null;
+  /** Locale of the source keyword, e.g. en-US. Used for the language-alignment gate. */
+  keywordLocale?: string | null;
 }
 
 interface RobotsGroup {
@@ -100,7 +102,7 @@ function normalizeText(value: string): string {
 }
 
 export function runSeoAudit(ctx: SeoAuditContext): AuditResult {
-  const { snapshot, spec, config: _config, http } = ctx;
+  const { snapshot, spec, config: _config, http, keywordLocale } = ctx;
   const checks: AuditCheck[] = [];
   const add = (
     id: string,
@@ -573,6 +575,20 @@ export function runSeoAudit(ctx: SeoAuditContext): AuditResult {
         ? listEvidence(missingAlternates.map((s) => `缺 hreflang: ${s}`))
         : [`${indexable.length} 个页面均含 en、zh-CN 互链及 x-default`],
       '为每个语言版本输出指向对应译文的 hreflang，并声明 x-default',
+    );
+  }
+
+  // ---- SEO-026 keyword locale ↔ page primary locale -----------------------
+  if (keywordLocale) {
+    const keywordBase = keywordLocale.toLowerCase().split('-')[0];
+    const primaryBase = spec.primaryLocale.toLowerCase().split('-')[0];
+    add(
+      'SEO-026',
+      '主关键词语言与页面主语言一致',
+      'high',
+      keywordBase === primaryBase ? 'pass' : 'fail',
+      [`keyword locale=${keywordLocale}；spec.primaryLocale=${spec.primaryLocale}`],
+      '页面主语言必须匹配关键词的目标语言；其他语言作为翻译/补充页（当前站点为 en 主 + zh-CN 副）',
     );
   }
 

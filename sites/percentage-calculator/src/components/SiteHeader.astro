@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-import { getUi, localizedPath, counterpartPath, htmlLangFor } from '../lib/i18n';
+import { getUi, localizedPath, counterpartPath, uiLocale } from '../lib/i18n';
 
 interface Props {
   locale: string;
@@ -11,7 +11,7 @@ const { locale, slug } = Astro.props;
 const t = getUi(locale);
 const l = (path: string) => localizedPath(locale, path);
 const switchHref = counterpartPath(slug);
-const switchLang = htmlLangFor(switchHref.startsWith('/zh') ? 'zh-CN' : 'en');
+const isZh = uiLocale(locale) === 'zh';
 ---
 
 <header class="site-header">
@@ -27,14 +27,28 @@ const switchLang = htmlLangFor(switchHref.startsWith('/zh') ? 'zh-CN' : 'en');
         <li><a href={l('/guides/percentage-change')}>{t.nav.change}</a></li>
         <li><a href={l('/about')}>{t.nav.about}</a></li>
         <li><a href={l('/contact')}>{t.nav.contact}</a></li>
-        <li>
-          <a
-            class="lang-switch"
-            href={switchHref}
-            hreflang={switchLang}
-            lang={switchLang}
-            aria-label={t.languageSwitchAria}>{t.languageLabel}</a
-          >
+        <li class="lang-toggle-item">
+          <span class="lang-toggle" role="group" aria-label={t.languageSwitchAria}>
+            {
+              isZh ? (
+                <>
+                  <a class="lang-option lang-switch" href={switchHref} hreflang="en" lang="en">
+                    EN
+                  </a>
+                  <span class="lang-sep" aria-hidden="true">/</span>
+                  <span class="lang-option is-active" lang="zh-CN" aria-current="true">中文</span>
+                </>
+              ) : (
+                <>
+                  <span class="lang-option is-active" lang="en" aria-current="true">EN</span>
+                  <span class="lang-sep" aria-hidden="true">/</span>
+                  <a class="lang-option lang-switch" href={switchHref} hreflang="zh-CN" lang="zh-CN">
+                    中文
+                  </a>
+                </>
+              )
+            }
+          </span>
         </li>
       </ul>
     </nav>

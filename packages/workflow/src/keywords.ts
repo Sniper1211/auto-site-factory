@@ -62,6 +62,12 @@ export async function importKeywords(
         serpSnapshot: snapshot,
         evidence: item.evidence ?? [],
         confidence: item.confidence !== undefined && item.confidence !== null ? item.confidence.toFixed(2) : null,
+        windowStart: item.window_start ?? null,
+        windowExpireAt: item.window_expire_at ?? null,
+        seasonality: item.seasonality ?? null,
+        eventName: item.event_name ?? null,
+        keywordCluster: item.keyword_cluster ?? null,
+        originalityNotes: item.originality_notes ?? null,
       })
       .onConflictDoNothing()
       .returning({ id: keywordsTable.id });

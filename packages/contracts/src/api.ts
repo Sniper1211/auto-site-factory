@@ -36,6 +36,8 @@ export const ConvertRequestSchema = z.object({
   operator_name: z.string().min(2).max(120).optional(),
   operator_contact_url: z.string().url().optional(),
   operator_email: z.string().email().optional(),
+  /** Must be explicitly true to create a second project for the same primary keyword. */
+  allow_duplicate_keyword: z.boolean().optional(),
 });
 export type ConvertRequest = z.infer<typeof ConvertRequestSchema>;
 

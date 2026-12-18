@@ -15,6 +15,7 @@ import {
 import {
   audits,
   evidences,
+  keywords as keywordsTable,
   pages as pagesTable,
   deployments,
   projects,
@@ -198,7 +199,13 @@ export async function runAuditsForProject(
     await server.close();
   }
 
-  const seo = runSeoAudit({ snapshot, spec, config, http });
+  let keywordLocale: string | null = null;
+  const brief = (project.brief ?? {}) as Record<string, unknown>;
+  if (typeof brief.keyword_id === 'string') {
+    const [kw] = await ctx.db.select().from(keywordsTable).where(eq(keywordsTable.id, brief.keyword_id)).limit(1);
+    keywordLocale = kw?.locale ?? null;
+  }
+  const seo = runSeoAudit({ snapshot, spec, config, http, keywordLocale });
   const geo = runGeoAudit({ snapshot, spec, config });
   const compliance = await runComplianceAudit({ snapshot, spec, config });
   return persistAuditResults(ctx.db, project, { seo, geo, compliance });

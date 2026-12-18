@@ -75,6 +75,14 @@ const HEADER_ALIASES: Record<string, string> = {
   confidence: 'confidence',
   business_model: 'business_model',
   differentiation_notes: 'differentiation_notes',
+  window_start: 'window_start',
+  start_date: 'window_start',
+  window_expire_at: 'window_expire_at',
+  expire_date: 'window_expire_at',
+  seasonality: 'seasonality',
+  event_name: 'event_name',
+  keyword_cluster: 'keyword_cluster',
+  originality_notes: 'originality_notes',
 };
 
 function toNumberOrNull(raw: string, row: number, column: string): number | null {
@@ -138,6 +146,12 @@ export function parseKeywordCsv(text: string, defaults: CsvImportDefaults): Keyw
       confidence,
       ...(businessModel.length ? { business_model: businessModel } : {}),
       ...(differentiationNotes ? { differentiation_notes: differentiationNotes } : {}),
+      ...(get('window_start') ? { window_start: get('window_start') } : {}),
+      ...(get('window_expire_at') ? { window_expire_at: get('window_expire_at') } : {}),
+      ...(get('seasonality') ? { seasonality: get('seasonality') } : {}),
+      ...(get('event_name') ? { event_name: get('event_name') } : {}),
+      ...(get('keyword_cluster') ? { keyword_cluster: get('keyword_cluster') } : {}),
+      ...(get('originality_notes') ? { originality_notes: get('originality_notes') } : {}),
     };
     items.push(item);
   }

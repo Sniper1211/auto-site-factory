@@ -11,8 +11,9 @@ import {
   projectEvents,
   projects,
 } from '@asf/db';
-import { evaluateProjectReleaseGate } from '@asf/workflow';
+import { computeProjectOutcome, evaluateProjectReleaseGate } from '@asf/workflow';
 import { DecisionBadge, JobStatusBadge, StatusBadge } from '@/components/Badges';
+import OutcomeCard from '@/components/OutcomeCard';
 import ProjectActions from '@/components/ProjectActions';
 import { getAdminDb } from '@/lib/db';
 import { requireAdminPage } from '@/lib/auth';
@@ -67,6 +68,13 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
     gate = { allowed: evaluation.gate.allowed, blockers: evaluation.gate.blockers, checks: evaluation.gate.checks };
   } catch {
     gate = null;
+  }
+
+  let outcome: Awaited<ReturnType<typeof computeProjectOutcome>> | null = null;
+  try {
+    outcome = await computeProjectOutcome(db, project);
+  } catch {
+    outcome = null;
   }
 
   const latestByType: Record<string, (typeof auditRows)[number] | undefined> = {};
@@ -146,6 +154,14 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <div className="mt-1 text-xs text-slate-400">{gate && gate.blockers.length ? gate.blockers.slice(0, 3).join(', ') : '全部通过'}</div>
         </div>
       </div>
+
+      <section className="card p-5">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-base font-semibold">上线结果（Live Outcome）</h2>
+          <Link href="/growth" className="text-xs text-teal-700 hover:underline">进入增长看板 / 导入指标 →</Link>
+        </div>
+        {outcome ? <OutcomeCard outcome={outcome} compact /> : <p className="text-sm text-slate-400">无法计算上线结果。</p>}
+      </section>
 
       {gate && !gate.allowed && (
         <details className="card p-4 text-sm" open={Boolean(gate.blockers.length)}>

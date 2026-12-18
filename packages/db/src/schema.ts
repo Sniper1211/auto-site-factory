@@ -115,6 +115,12 @@ export const keywords = pgTable(
     serpSnapshot: jsonb('serp_snapshot').$type<Record<string, unknown>>().notNull().default({}),
     evidence: jsonb('evidence').$type<unknown[]>().notNull().default([]),
     confidence: numeric('confidence', { precision: 5, scale: 2 }),
+    windowStart: date('window_start', { mode: 'string' }),
+    windowExpireAt: date('window_expire_at', { mode: 'string' }),
+    seasonality: text('seasonality'),
+    eventName: text('event_name'),
+    keywordCluster: text('keyword_cluster'),
+    originalityNotes: text('originality_notes'),
     createdAt: createdAt(),
   },
   (table) => [

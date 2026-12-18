@@ -13,3 +13,4 @@ export * from './release';
 export * from './rollback';
 export * from './github';
 export * from './worker';
+export * from './metrics';

@@ -50,6 +50,24 @@ export async function convertOpportunityToProject(
   const [keyword] = await db.select().from(keywordsTable).where(eq(keywordsTable.id, opp.keywordId)).limit(1);
   if (!keyword) throw new WorkflowError('NOT_FOUND', 'Linked keyword not found', 404);
 
+  // Same-keyword collision: multiple projects for one keyword are allowed only
+  // with an explicit opt-in (e.g. an intentional A/B experiment). Without it we
+  // stop before creating a twin site (the Hackathon showed 39 headbop clones).
+  const sameKeyword = (
+    await db
+      .select({ id: projects.id, slug: projects.slug, status: projects.status })
+      .from(projects)
+      .where(and(eq(projects.workspaceId, workspaceId), eq(projects.primaryKeyword, keyword.keyword)))
+  ).filter((p) => p.status !== 'archived');
+  if (sameKeyword.length > 0 && !input.allow_duplicate_keyword) {
+    throw new WorkflowError(
+      'DUPLICATE_KEYWORD',
+      `已有 ${sameKeyword.length} 个同关键词项目（${sameKeyword.map((p) => p.slug).join(', ')}）。如确实要做同词对照，请在请求中显式传 allow_duplicate_keyword:true。`,
+      409,
+      { existing_projects: sameKeyword },
+    );
+  }
+
   const [duplicate] = await db
     .select()
     .from(projects)
@@ -89,6 +107,7 @@ export async function convertOpportunityToProject(
       brief: {
         opportunity_id: opp.id,
         keyword_id: keyword.id,
+        keyword_cluster: keyword.keywordCluster ?? keyword.normalizedKeyword,
         approval_reason: input.approval_reason,
       },
       config,

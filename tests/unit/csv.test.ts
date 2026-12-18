@@ -72,6 +72,21 @@ describe('keyword CSV import contract', () => {
     );
   });
 
+  it('parses lifecycle window fields and originality notes', () => {
+    const items = parseKeywordCsv(
+      'keyword,window_start,window_expire_at,seasonality,event_name,keyword_cluster,originality_notes\nx,2026-12-20,2027-01-10,winter,new year,new-year-bingo,original game idea\n',
+      { locale: 'en-US', country: 'US' },
+    );
+    expect(items[0]).toMatchObject({
+      window_start: '2026-12-20',
+      window_expire_at: '2027-01-10',
+      seasonality: 'winter',
+      event_name: 'new year',
+      keyword_cluster: 'new-year-bingo',
+      originality_notes: 'original game idea',
+    });
+  });
+
   it('accepts the common alias search_volume / kd', () => {
     const items = parseKeywordCsv('keyword,search_volume,kd\nfoo,100,20\n', { locale: 'en', country: 'US' });
     expect(items[0].volume).toBe(100);

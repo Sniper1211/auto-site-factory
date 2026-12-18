@@ -9,6 +9,7 @@ import {
   DiscoverRequestSchema,
   FrameworkSchema,
   ImportRequestSchema,
+  MetricsImportRequestSchema,
   PauseRequestSchema,
   ProjectStatusSchema,
   ReleaseRequestSchema,
@@ -29,6 +30,7 @@ import {
   getOrCreateDefaultWorkspace,
   jobs,
   keywords as keywordsTable,
+  metrics as metricsTable,
   opportunities,
   pages as pagesTable,
   projectEvents,
@@ -48,6 +50,10 @@ import {
   getKeywordByOpportunityOrKeywordId,
   importKeywords,
   getProjectSpec,
+  importMetrics,
+  parseMetricsCsv,
+  computeProjectOutcome,
+  computeFreshness,
   WorkflowError,
 } from '@asf/workflow';
 import { authenticateRequest, SESSION_COOKIE, SESSION_MAX_AGE, signSession, verifyCredentials, type AdminIdentity } from './auth';
@@ -369,10 +375,17 @@ async function projectDetail(c: ApiContext, id: string) {
   } catch {
     gate = null;
   }
+  let outcome: unknown = null;
+  try {
+    outcome = await computeProjectOutcome(db, project);
+  } catch {
+    outcome = null;
+  }
   return {
     project: { ...projectSummary(project), brief: project.brief, config: project.config },
     pages,
     latest_audits: latestByType,
+    outcome,
     audits: allAudits.map((a) => ({
       id: a.id,
       audit_type: a.auditType,
@@ -575,11 +588,44 @@ async function dispatch(c: ApiContext): Promise<ApiResult> {
         const rows = await db.select().from(jobs).where(eq(jobs.projectId, projectId)).orderBy(desc(jobs.createdAt)).limit(100);
         return { body: { items: rows.map(jobSummary) } };
       }
+      if (s[2] === 'metrics') {
+        const url = c.req.nextUrl;
+        const source = url.searchParams.get('source');
+        const rows = await db
+          .select()
+          .from(metricsTable)
+          .where(eq(metricsTable.projectId, projectId))
+          .orderBy(desc(metricsTable.metricDate))
+          .limit(500);
+        const filtered = source ? rows.filter((r) => r.metricSource === source) : rows;
+        return { body: { items: filtered } };
+      }
+      if (s[2] === 'outcome') {
+        const project = await getProjectOr404(db, projectId);
+        return { body: await computeProjectOutcome(db, project) };
+      }
     }
 
     if (s.length === 3 && method === 'POST') {
       const project = await getProjectOr404(db, projectId);
       const action = s[2];
+
+      if (action === 'metrics') {
+        const parsedMetrics = parseInput(MetricsImportRequestSchema, body, '指标数据格式不正确');
+        let rows;
+        if (parsedMetrics.format === 'csv') {
+          try {
+            rows = parseMetricsCsv(parsedMetrics.csv);
+          } catch (error) {
+            throw new ApiError('VALIDATION_ERROR', error instanceof Error ? error.message : '指标 CSV 解析失败', 400);
+          }
+        } else {
+          rows = parsedMetrics.rows;
+        }
+        if (rows.length === 0) throw new ApiError('VALIDATION_ERROR', '没有可导入的指标行', 400);
+        const result = await importMetrics(db, workspaceId, projectId, rows);
+        return { status: 201, body: { imported: result.upserted, dates: result.dates, sources: result.sources } };
+      }
 
       if (action === 'build') {
         const data = parseInput(BuildRequestSchema, body);
@@ -741,6 +787,55 @@ async function dispatch(c: ApiContext): Promise<ApiResult> {
       if (!job) throw new ApiError('CONFLICT', '任务不存在或不是 failed 状态', 409);
       return { body: { job: jobSummary(job) } };
     }
+  }
+
+  // ---------------- growth / freshness / keyword clusters ----------------
+  if (s[0] === 'growth' && s.length === 1 && method === 'GET') {
+    const rows = await db.select().from(projects).where(eq(projects.workspaceId, workspaceId)).orderBy(desc(projects.createdAt));
+    const items = [];
+    for (const p of rows) {
+      const outcome = await computeProjectOutcome(db, p);
+      items.push({ id: p.id, name: p.name, slug: p.slug, status: p.status, primary_keyword: p.primaryKeyword, outcome });
+    }
+    return { body: { items } };
+  }
+
+  if (s[0] === 'freshness' && s.length === 1 && method === 'GET') {
+    const kws = await db.select().from(keywordsTable).where(eq(keywordsTable.workspaceId, workspaceId));
+    const items = kws
+      .map((k) => ({
+        keyword_id: k.id,
+        keyword: k.keyword,
+        locale: k.locale,
+        window_start: k.windowStart,
+        window_expire_at: k.windowExpireAt,
+        event_name: k.eventName,
+        ...computeFreshness(k.windowStart, k.windowExpireAt, k.seasonality, k.eventName),
+      }))
+      .filter((x) => x.state !== 'unknown');
+    return { body: { items } };
+  }
+
+  if (s[0] === 'keyword-clusters' && s.length === 1 && method === 'GET') {
+    const rows = await db.select().from(projects).where(eq(projects.workspaceId, workspaceId));
+    const groups = new Map<string, typeof rows>();
+    for (const p of rows) {
+      const key = (p.primaryKeyword ?? 'unknown').toLowerCase();
+      groups.set(key, [...(groups.get(key) ?? []), p]);
+    }
+    const items = [...groups.entries()]
+      .filter(([, list]) => list.length >= 1)
+      .map(([keyword, list]) => ({
+        keyword,
+        projects: list.map((p) => ({
+          id: p.id,
+          name: p.name,
+          slug: p.slug,
+          status: p.status,
+          locale: p.primaryLocale,
+        })),
+      }));
+    return { body: { items } };
   }
 
   // ---------------- extras for the admin UI ----------------
