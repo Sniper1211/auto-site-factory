@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <span class="brand-mark" aria-hidden="true">%</span>
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/percentage-calculator/">Calculator</a></li>
+        <li><a href="/guides/what-is-a-percentage/">Percent basics</a></li>
+        <li><a href="/guides/percentage-change/">Percent change</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content } from '../data/content';
+import { pages } from '../data/pages';
+import { site } from '../data/site';
+
+const page = pages.find((p) => p.slug === '/');
+if (!page) throw new Error('home page metadata missing');
+const home = content['/'];
+const base = (Astro.site ?? new URL('http://localhost:4321')).href.replace(/\/$/, '');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: `${base}/`,
+    description: page.description,
+    inLanguage: site.locale,
+  },
+];
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd}>
+  <section class="wrap hero">
+    <p class="eyebrow">Free · No sign-up · No ads</p>
+    <h1>{page.h1}</h1>
+    <Fragment set:html={home.intro} />
+    <div class="actions">
+      <a class="button" href="/percentage-calculator/">Open the percentage calculator</a>
+      <a class="button button-secondary" href="/guides/what-is-a-percentage/">Start with the basics</a>
+    </div>
+  </section>
+  <div class="wrap prose">
+    <Fragment set:html={home.body} />
+    <p class="reviewed">
+      Last reviewed: <time datetime={site.reviewedAt}>{site.reviewedAt}</time>
+    </p>
+  </div>
+</BaseLayout>

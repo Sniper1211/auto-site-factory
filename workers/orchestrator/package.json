@@ -1,0 +1,17 @@
+{
+  "name": "@asf/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@asf/contracts": "0.1.0",
+    "@asf/db": "0.1.0",
+    "@asf/shared": "0.1.0",
+    "@asf/workflow": "0.1.0"
+  }
+}

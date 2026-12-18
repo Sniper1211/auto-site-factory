@@ -1,0 +1,51 @@
+{
+  "name": "auto-site-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Auto Site Factory — 面向单一运营者的多网站自动化研究、构建、审核、部署与运营平台",
+  "workspaces": [
+    "apps/*",
+    "workers/*",
+    "packages/*",
+    "sites/*"
+  ],
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @asf/admin",
+    "dev:admin": "npm run dev --workspace @asf/admin",
+    "worker:dev": "npm run dev --workspace @asf/worker",
+    "build": "npm run build --workspace @asf/admin && npm run build --workspace @asf/site-percentage-calculator",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test:unit",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:e2e": "npm run test:e2e --workspace @asf/site-percentage-calculator",
+    "test:all": "npm run test:unit && npm run test:integration",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "demo": "tsx scripts/demo.ts",
+    "demo:verify": "tsx scripts/demo-verify.ts",
+    "worker:once": "tsx scripts/worker-once.ts",
+    "db:local": "tsx scripts/local-db.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "astro": "^7.5.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

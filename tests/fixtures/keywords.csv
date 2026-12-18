@@ -1,0 +1,7 @@
+keyword,locale,country,intent,volume,cpc,difficulty,provider,provider_record_id,metrics_as_of,confidence,business_model,differentiation_notes
+percentage calculator,en-US,US,transactional,14800,0.85,24,sample-fixture,sample-001,2026-12-18,80,display_ads,"Three-mode calculator with shown formulas and worked examples; no signup or ads"
+how to calculate percentage,en-US,US,informational,9100,0.42,18,sample-fixture,sample-002,2026-12-18,70,display_ads,"Step-by-step worked guide linked to the calculator"
+percentage change calculator,en-US,US,transactional,4400,0.55,35,sample-fixture,sample-003,2026-12-18,65,display_ads,"Worked increase/decrease examples and edge-case explanations"
+image size calculator,en-US,US,transactional,3200,0.65,31,sample-fixture,sample-004,2026-12-18,60,affiliate,"Simple DPI and print-size conversion workflow"
+mortgage calculator,en-US,US,transactional,22100,3.20,45,sample-fixture,sample-005,2026-12-18,70,lead_gen,"Amortization schedule tool for fixed-rate loans"
+unit converter,en-US,US,informational,,,,sample-fixture,sample-006,2026-12-18,50,,"missing metrics row used to test insufficient_data"

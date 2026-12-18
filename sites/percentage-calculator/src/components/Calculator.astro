@@ -1,0 +1,117 @@
+---
+// Three accessible forms. All arithmetic is imported from src/lib/percentage.ts,
+// the same module that has the unit tests.
+---
+
+<section class="calculator" aria-labelledby="calculator-heading">
+  <h2 id="calculator-heading">Use the calculator</h2>
+  <p class="calc-hint">All three functions run in your browser. Nothing you type is sent anywhere.</p>
+
+  <div class="calc-grid">
+    <form class="calc-card" data-calc="percent-of" novalidate>
+      <h3>What is X% of Y?</h3>
+      <div class="field">
+        <label for="po-percent">Percentage (X)</label>
+        <div class="input-row">
+          <input id="po-percent" name="percent" type="number" inputmode="decimal" step="any" placeholder="15" required />
+          <span aria-hidden="true">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="po-value">Value (Y)</label>
+        <input id="po-value" name="value" type="number" inputmode="decimal" step="any" placeholder="200" required />
+      </div>
+      <button type="submit">Calculate X% of Y</button>
+      <p class="calc-result" data-result aria-live="polite">Enter both values to see the result.</p>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+
+    <form class="calc-card" data-calc="what-percent" novalidate>
+      <h3>X is what percent of Y?</h3>
+      <div class="field">
+        <label for="wp-part">Part (X)</label>
+        <input id="wp-part" name="part" type="number" inputmode="decimal" step="any" placeholder="30" required />
+      </div>
+      <div class="field">
+        <label for="wp-whole">Whole (Y)</label>
+        <input id="wp-whole" name="whole" type="number" inputmode="decimal" step="any" placeholder="200" required />
+      </div>
+      <button type="submit">Calculate the percentage</button>
+      <p class="calc-result" data-result aria-live="polite">Enter both values to see the result.</p>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+
+    <form class="calc-card" data-calc="percent-change" novalidate>
+      <h3>Percentage increase or decrease</h3>
+      <div class="field">
+        <label for="pc-from">Starting value</label>
+        <input id="pc-from" name="from" type="number" inputmode="decimal" step="any" placeholder="200" required />
+      </div>
+      <div class="field">
+        <label for="pc-to">Ending value</label>
+        <input id="pc-to" name="to" type="number" inputmode="decimal" step="any" placeholder="250" required />
+      </div>
+      <button type="submit">Calculate the change</button>
+      <p class="calc-result" data-result aria-live="polite">Enter both values to see the result.</p>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { formatNumber, percentChange, percentOf, whatPercent } from '../lib/percentage';
+
+  function readNumber(form: HTMLFormElement, name: string): number | null {
+    const field = form.elements.namedItem(name);
+    if (!(field instanceof HTMLInputElement)) return null;
+    if (field.value.trim() === '') return null;
+    const value = Number(field.value);
+    return Number.isFinite(value) ? value : null;
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form[data-calc]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const kind = form.dataset.calc;
+      const resultEl = form.querySelector<HTMLElement>('[data-result]');
+      const errorEl = form.querySelector<HTMLElement>('[data-error]');
+      if (!resultEl || !errorEl) return;
+
+      const fail = (message: string) => {
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+        resultEl.textContent = 'No result yet.';
+      };
+      errorEl.hidden = true;
+      errorEl.textContent = '';
+
+      if (kind === 'percent-of') {
+        const percent = readNumber(form, 'percent');
+        const value = readNumber(form, 'value');
+        if (percent === null || value === null) return fail('Enter a number in both fields.');
+        resultEl.textContent = `${formatNumber(percent)}% of ${formatNumber(value)} = ${formatNumber(percentOf(percent, value))}`;
+        return;
+      }
+
+      if (kind === 'what-percent') {
+        const part = readNumber(form, 'part');
+        const whole = readNumber(form, 'whole');
+        if (part === null || whole === null) return fail('Enter a number in both fields.');
+        const result = whatPercent(part, whole);
+        if (result === null) return fail('The whole cannot be zero. A percentage of zero is undefined.');
+        resultEl.textContent = `${formatNumber(part)} is ${formatNumber(result)}% of ${formatNumber(whole)}`;
+        return;
+      }
+
+      if (kind === 'percent-change') {
+        const from = readNumber(form, 'from');
+        const to = readNumber(form, 'to');
+        if (from === null || to === null) return fail('Enter a number in both fields.');
+        const result = percentChange(from, to);
+        if (result === null) return fail('The starting value cannot be zero. Percentage change from zero is undefined.');
+        const direction = result > 0 ? 'increase' : result < 0 ? 'decrease' : 'no change';
+        resultEl.textContent = `From ${formatNumber(from)} to ${formatNumber(to)}: ${formatNumber(result)}% ${direction}`;
+      }
+    });
+  });
+</script>

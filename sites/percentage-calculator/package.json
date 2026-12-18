@@ -1,0 +1,22 @@
+{
+  "name": "@asf/site-percentage-calculator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "pretest:e2e": "astro build",
+    "test:e2e": "playwright test",
+    "typecheck": "astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "astro": "^7.5.2",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

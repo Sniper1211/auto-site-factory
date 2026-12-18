@@ -1,0 +1,22 @@
+{
+  "name": "@asf/workflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@asf/agents": "0.1.0",
+    "@asf/audit": "0.1.0",
+    "@asf/contracts": "0.1.0",
+    "@asf/db": "0.1.0",
+    "@asf/providers": "0.1.0",
+    "@asf/shared": "0.1.0",
+    "@asf/site-kits": "0.1.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

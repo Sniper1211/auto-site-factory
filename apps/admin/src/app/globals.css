@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --asf-bg: #f4f6fb;
+  --asf-ink: #14213d;
+  --asf-muted: #5b6b82;
+  --asf-line: #dbe2ee;
+  --asf-brand: #0f766e;
+}
+
+html,
+body {
+  background: var(--asf-bg);
+  color: var(--asf-ink);
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--asf-line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.table-base {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.table-base th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--asf-muted);
+  border-bottom: 1px solid var(--asf-line);
+  padding: 0.6rem 0.75rem;
+  white-space: nowrap;
+}
+.table-base td {
+  border-bottom: 1px solid #edf1f7;
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+}
+.table-base tr:last-child td {
+  border-bottom: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--asf-line);
+  background: #fff;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  border-color: #9fb2cc;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--asf-brand);
+  border-color: var(--asf-brand);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #115e59;
+}
+.btn-danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+.input {
+  width: 100%;
+  border: 1px solid var(--asf-line);
+  border-radius: 9px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
+  background: #fff;
+  color: var(--asf-ink);
+}
+.label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--asf-muted);
+  margin-bottom: 0.25rem;
+}

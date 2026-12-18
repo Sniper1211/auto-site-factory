@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content } from '../data/content';
+import { pages } from '../data/pages';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return pages
+    .filter((p) => p.slug !== '/' && p.slug !== '/percentage-calculator/')
+    .map((p) => ({
+      params: { slug: p.slug.replace(/^\/|\/$/g, '') },
+      props: { page: p },
+    }));
+}
+
+const { page } = Astro.props;
+const c = content[page.slug];
+if (!c) throw new Error(`missing content for ${page.slug}`);
+const base = (Astro.site ?? new URL('http://localhost:4321')).href.replace(/\/$/, '');
+const canonical = `${base}${page.slug}`;
+const isArticle = page.pageType === 'guide';
+const jsonLd = isArticle
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: page.title,
+        description: page.description,
+        datePublished: site.reviewedAt,
+        dateModified: site.reviewedAt,
+        inLanguage: site.locale,
+        author: { '@type': 'Organization', name: site.operator.name },
+        publisher: { '@type': 'Organization', name: site.name },
+        mainEntityOfPage: canonical,
+      },
+    ]
+  : [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: page.title,
+        url: canonical,
+        description: page.description,
+        dateModified: site.reviewedAt,
+        isPartOf: { '@type': 'WebSite', name: site.name, url: `${base}/` },
+      },
+    ];
+const eyebrow = page.pageType === 'guide' ? 'Guide' : page.pageType === 'changelog' ? 'Changelog' : page.pageType;
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd}>
+  <div class="wrap">
+    <article class="prose">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{page.h1}</h1>
+      <Fragment set:html={c.intro} />
+      <Fragment set:html={c.body} />
+      <p class="reviewed">
+        Last reviewed: <time datetime={site.reviewedAt}>{site.reviewedAt}</time>
+      </p>
+    </article>
+  </div>
+</BaseLayout>

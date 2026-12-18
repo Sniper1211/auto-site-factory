@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Calculator from '../../components/Calculator.astro';
+import { content } from '../../data/content';
+import { faq } from '../../data/faq';
+import { pages } from '../../data/pages';
+import { site } from '../../data/site';
+
+const page = pages.find((p) => p.slug === '/percentage-calculator/');
+if (!page) throw new Error('calculator page metadata missing');
+const c = content['/percentage-calculator/'];
+const base = (Astro.site ?? new URL('http://localhost:4321')).href.replace(/\/$/, '');
+const url = `${base}/percentage-calculator/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Percentage Calculator',
+    url,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: page.description,
+    dateModified: site.reviewedAt,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd}>
+  <div class="wrap">
+    <article class="prose">
+      <p class="eyebrow">Calculator</p>
+      <h1>{page.h1}</h1>
+      <Fragment set:html={c.intro} />
+      <Calculator />
+      <Fragment set:html={c.body} />
+      <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        {
+          faq.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
+      </section>
+      <p class="reviewed">
+        Last reviewed: <time datetime={site.reviewedAt}>{site.reviewedAt}</time>
+      </p>
+    </article>
+  </div>
+</BaseLayout>

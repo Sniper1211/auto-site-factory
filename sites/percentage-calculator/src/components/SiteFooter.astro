@@ -1,0 +1,50 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">{site.name}</p>
+      <p>{site.description}</p>
+      <p class="footer-meta">
+        Last reviewed: <time datetime={site.reviewedAt}>{site.reviewedAt}</time>
+      </p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/percentage-calculator/">Percentage calculator</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Guides">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="/guides/what-is-a-percentage/">What is a percentage?</a></li>
+        <li><a href="/guides/percentage-change/">Percentage change</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>
+      Operated by {site.operator.name}. Calculations are general information — read the
+      <a href="/terms/">terms of use</a>.
+    </p>
+  </div>
+</footer>

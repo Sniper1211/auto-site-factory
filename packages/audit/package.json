@@ -1,0 +1,18 @@
+{
+  "name": "@asf/audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@asf/contracts": "0.1.0",
+    "@asf/shared": "0.1.0",
+    "cheerio": "^1.1.2"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@asf/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@asf/contracts": "0.1.0",
+    "@asf/db": "0.1.0",
+    "@asf/shared": "0.1.0",
+    "@asf/workflow": "0.1.0",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  }
+}

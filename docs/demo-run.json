@@ -1,0 +1,364 @@
+{
+  "generatedAt": "2026-12-18T05:08:30.191Z",
+  "generatedAtTaipei": "2026-12-18 13:08",
+  "environment": {
+    "database": "pglite (file)",
+    "llmProvider": "mock",
+    "model": "mock-deterministic-v1",
+    "note": "Demo uses deterministic mock provider and synthetic sample-fixture keyword metrics."
+  },
+  "workspace": {
+    "id": "531f006c-7d5f-418d-b82c-bbb893136167",
+    "slug": "default"
+  },
+  "imported": {
+    "imported": 6,
+    "skipped": 0
+  },
+  "opportunities": [
+    {
+      "id": "9d743455-0112-4448-a5af-8ebac63e4487",
+      "keywordId": "0ea2a19d-4c6f-4a70-8543-baae48a770bb",
+      "decision": "shortlist",
+      "score": "74.60",
+      "missingData": [],
+      "riskFlags": []
+    },
+    {
+      "id": "cc044208-6a87-43da-ab87-aaaf0f33fe37",
+      "keywordId": "37a6805f-8058-458a-868e-842c5b960a56",
+      "decision": "shortlist",
+      "score": "70.40",
+      "missingData": [],
+      "riskFlags": []
+    },
+    {
+      "id": "f3699d17-c59d-49ae-bca3-84efa85f0af3",
+      "keywordId": "1df4c5dc-1632-48c1-a03d-dbe16d642cd8",
+      "decision": "shortlist",
+      "score": "72.45",
+      "missingData": [],
+      "riskFlags": []
+    },
+    {
+      "id": "49b89eed-6af3-4075-8c37-994ecf20d7a2",
+      "keywordId": "6a42af2a-1d85-447c-85b3-2919c9d5a831",
+      "decision": "insufficient_data",
+      "score": "27.70",
+      "missingData": [
+        "monthly_search_volume",
+        "competition_difficulty",
+        "monetization_path"
+      ],
+      "riskFlags": []
+    },
+    {
+      "id": "4faa3a1a-5830-422a-b8f7-f2b918b11bc3",
+      "keywordId": "bbc8e793-ac03-47fe-a6aa-e2dd441bf8bf",
+      "decision": "hold",
+      "score": "70.15",
+      "missingData": [],
+      "riskFlags": [
+        "needs_review:regulated_or_high_risk_category"
+      ]
+    },
+    {
+      "id": "9af8f8d5-9092-42b5-94ec-d5bd32c2e995",
+      "keywordId": "50cd8693-2180-4bec-a21c-331b037b51cd",
+      "decision": "shortlist",
+      "score": "75.60",
+      "missingData": [],
+      "riskFlags": []
+    }
+  ],
+  "project": {
+    "id": "0f4cea5b-1831-433b-bd16-024030b7f984",
+    "slug": "percentage-calculator",
+    "name": "Percent Calc",
+    "status": "release_ready",
+    "siteType": "calculator",
+    "framework": "astro",
+    "riskProfile": "low",
+    "siteBaseUrl": "http://127.0.0.1:4321",
+    "build": {
+      "build": {
+        "output": "13:08:25 [types] Generated 93ms\n13:08:25 [build] output: \"static\"\n13:08:25 [build] mode: \"static\"\n13:08:25 [build] directory: /Users/lxx/coding/auto-site-factory/sites/percentage-calculator/dist/\n13:08:25 [build] Collecting build info...\n13:08:25 [build] ✓ Completed in 106ms.\n13:08:25 [build] Building static entrypoints...\n13:08:25 [vite] ✓ built in 92ms\n13:08:25 [vite] ✓ built in 23ms\n13:08:25 [build] Rearranging server assets...\n\n generating static routes \n13:08:25   ├─ /404.html (+8ms) \n13:08:25   ├─ /llms.txt (+1ms) \n13:08:25   ├─ /percentage-calculator/index.html (+3ms) \n13:08:25   ├─ /robots.txt (+1ms) \n13:08:25   ├─ /sitemap.xml (+1ms) \n13:08:25   ├─ /index.html (+2ms) \n13:08:25   ├─ /guides/percentage-change/index.html (+2ms) \n13:08:25   ├─ /guides/what-is-a-percentage/index.html (+1ms) \n13:08:25   ├─ /about/index.html (+1ms) \n13:08:25   ├─ /contact/index.html (+1ms) \n13:08:25   ├─ /privacy/index.html (+1ms) \n13:08:25   ├─ /terms/index.html (+1ms) \n13:08:25   ├─ /changelog/index.html (+1ms) \n13:08:25 ✓ Completed in 34ms.\n\n13:08:25 [build] ✓ Completed in 182ms.\n13:08:25 [build] 10 page(s) built in 290ms\n13:08:25 [build] Complete!\n",
+        "success": true,
+        "exit_code": 0,
+        "duration_ms": 983
+      },
+      "tests": {
+        "output": "\n RUN  v5.1.2 /Users/lxx/coding/auto-site-factory/sites/percentage-calculator\n\n ✓ src/lib/percentage.test.ts (19 tests) 22ms\n\n Test Files  1 passed (1)\n      Tests  19 passed (19)\n   Start at  13:08:24\n   Duration  134ms (tests 60%, import 22%, transform 10%, worker 8%)\n\n",
+        "success": true,
+        "exit_code": 0,
+        "duration_ms": 523
+      },
+      "success": true,
+      "finished_at": "2026-12-18T05:08:25.279Z",
+      "content_hash": "856f40ad265c68e7e068087058bc77cadfe5e201061a3082a7edbc6b641b1c02",
+      "build_version": "mvp-1"
+    },
+    "e2e": {
+      "detail": "e/calculator.spec.ts:56:3 › Percent Calc core journeys › empty inputs show a validation message\n[16/18] [mobile] › tests/e2e/calculator.spec.ts:64:3 › Percent Calc core journeys › unknown URLs return a real 404 with noindex\n[17/18] [mobile] › tests/e2e/calculator.spec.ts:72:3 › Percent Calc core journeys › footer reaches About, Contact, Privacy and Terms\n[18/18] [mobile] › tests/e2e/calculator.spec.ts:82:3 › Percent Calc core journeys › SEO essentials are server-rendered\n  18 passed (4.1s)\n\n(node:3855) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3878) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3879) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3881) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "passed": true,
+      "pages_200": true,
+      "executed_at": "2026-12-18T05:08:30.140Z",
+      "not_found_ok": true,
+      "smoke_passed": true
+    }
+  },
+  "audits": {
+    "seo": {
+      "id": "1a0042cf-aa97-464a-98b1-557575cb1dd6",
+      "decision": "pass",
+      "score": "100.00",
+      "blockers": [],
+      "rulesetVersion": "2026-12-18.1"
+    },
+    "geo": {
+      "id": "130fbada-9325-4f8d-a45c-41b2e098a82e",
+      "decision": "pass",
+      "score": "100.00",
+      "blockers": [],
+      "rulesetVersion": "2026-12-18.1"
+    },
+    "compliance": {
+      "id": "20f3736e-a4da-44c2-88d4-5b83574b4feb",
+      "decision": "pass",
+      "score": "100.00",
+      "blockers": [],
+      "rulesetVersion": "2026-12-18.1"
+    }
+  },
+  "gate": {
+    "allowed": true,
+    "blockers": [],
+    "checks": [
+      {
+        "code": "VALUE_PROPOSITION_MISSING",
+        "passed": true,
+        "detail": "brief.value_proposition"
+      },
+      {
+        "code": "BUILD_FAILED",
+        "passed": true
+      },
+      {
+        "code": "E2E_FAILED",
+        "passed": true
+      },
+      {
+        "code": "AUDIT_BLOCKED",
+        "passed": true
+      },
+      {
+        "code": "HIGH_RISK_ISSUE",
+        "passed": true
+      },
+      {
+        "code": "AUDIT_MISSING",
+        "passed": true
+      },
+      {
+        "code": "SECRET_DETECTED",
+        "passed": true,
+        "detail": "findings=0"
+      },
+      {
+        "code": "PREVIEW_NOT_VERIFIED",
+        "passed": true
+      },
+      {
+        "code": "HUMAN_APPROVAL_REQUIRED",
+        "passed": true,
+        "detail": "risk=low"
+      },
+      {
+        "code": "AUDIT_REVIEW_REQUIRED",
+        "passed": true
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "id": "67469384-367c-4b4d-a1ec-8254077dc01a",
+      "type": "preview_project",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    },
+    {
+      "id": "0deadd50-ffa1-4a56-a3f5-1050a84b3d8c",
+      "type": "build_project",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    },
+    {
+      "id": "f360023c-1eab-40b8-bc60-b550680b8569",
+      "type": "architect_project",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    },
+    {
+      "id": "deb79361-49fb-4f26-97e3-90b855476300",
+      "type": "score_opportunity",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    },
+    {
+      "id": "2ed566d4-11d9-4df0-aa41-862ca3373acb",
+      "type": "score_opportunity",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    },
+    {
+      "id": "32cb7c3c-c7c1-49ba-9d47-e8c713aff1cb",
+      "type": "score_opportunity",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    },
+    {
+      "id": "61d087b4-ca88-4f6e-a92c-4c1836e53d1b",
+      "type": "score_opportunity",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    },
+    {
+      "id": "5dc34ffb-29fd-4268-86a3-b19980d04d32",
+      "type": "score_opportunity",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    },
+    {
+      "id": "276c129f-561a-4559-b934-aaf644ae234e",
+      "type": "score_opportunity",
+      "status": "succeeded",
+      "attempts": 1,
+      "errorCode": null
+    }
+  ],
+  "agentRuns": [
+    {
+      "id": "4c85af60-2557-4b1a-ab5c-da4346912fab",
+      "agent": "site-architect",
+      "provider": "internal-blueprint",
+      "model": "percentage-calculator@1.0.0",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 6
+    },
+    {
+      "id": "07371605-1f43-4c44-bae6-db177ed33112",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 0
+    },
+    {
+      "id": "81b3e31a-094c-4dd2-9174-403e4bb40a26",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 0
+    },
+    {
+      "id": "dc59dc84-ec6d-4730-a405-61c5a34cf194",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 0
+    },
+    {
+      "id": "db412ba1-29f8-46e8-9140-4262f789d464",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 0
+    },
+    {
+      "id": "57975bd4-bbc7-4567-b1e2-4cb61e6dc2b5",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 0
+    },
+    {
+      "id": "ba3c546f-aae4-4852-ae7f-1c6b9d6b4a7e",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 1
+    }
+  ],
+  "estimatedCostUsd": 0,
+  "steps": [
+    {
+      "step": "import_keywords",
+      "at": "2026-12-18T05:08:23.654Z",
+      "detail": {
+        "imported": 6,
+        "skipped": 0,
+        "errors": []
+      }
+    },
+    {
+      "step": "score",
+      "at": "2026-12-18T05:08:23.691Z",
+      "detail": {
+        "runs": [
+          "succeeded"
+        ],
+        "decision": "shortlist",
+        "score": "75.60"
+      }
+    },
+    {
+      "step": "convert",
+      "at": "2026-12-18T05:08:23.723Z",
+      "detail": {
+        "projectId": "0f4cea5b-1831-433b-bd16-024030b7f984",
+        "jobId": "f360023c-1eab-40b8-bc60-b550680b8569"
+      }
+    },
+    {
+      "step": "build_pipeline",
+      "at": "2026-12-18T05:08:30.184Z",
+      "detail": [
+        {
+          "type": "build_project",
+          "status": "succeeded"
+        },
+        {
+          "type": "preview_project",
+          "status": "succeeded"
+        }
+      ]
+    }
+  ]
+}
