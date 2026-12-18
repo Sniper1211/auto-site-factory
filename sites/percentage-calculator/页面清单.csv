@@ -8,3 +8,12 @@ url,type,title,description,lastmod,status
 /privacy,privacy,Privacy Policy — Percent Calc,"How Percent Calc handles information: no accounts, no cookies, no analytics, and no advertising scripts. Read what the hosting provider processes.",2026-12-18,index
 /terms,terms,Terms of Use — Percent Calc,"The rules for using Percent Calc: informational results, no financial or legal advice, no warranty, acceptable use, and how changes to these terms work.",2026-12-18,index
 /changelog,changelog,Changelog — Percent Calc,"Follow the changes to Percent Calc: launch notes, calculator improvements, corrected examples, and accessibility updates with dates for each entry.",2026-12-18,index
+/zh,home,百分比计算器 — 快速解决百分比问题,使用免费的百分比计算器，求一个数的百分之几、一个数占另一个数的百分比，以及两个数值之间的百分比增减。每一步显示所用公式，结果可自行验算，无需注册，没有广告。,2026-12-18,index
+/zh/percentage-calculator,tool,百分比计算器：三种百分比问题一次解决,三种常见百分比计算同页完成：求一个数的百分之几、已知部分求占比，以及两个数值之间的增减。输入数字即得答案，同时给出公式和验算例子，整体为零等边界情况会明确提示。,2026-12-18,index
+/zh/guides/percentage-change,guide,百分比增减怎么算？公式、例题与常见错误,用公式和例题讲清百分比增减：先求新旧数值之差，再除以原值乘以 100。文章解释增减为何不对称、百分比和百分点的区别，以及起点为零时的处理方式，并附计算器链接。,2026-12-18,index
+/zh/guides/what-is-a-percentage,guide,什么是百分比？一份通俗易懂的入门指南,百分比表示把一个整体平均分成一百份后取其中几份。本文用通俗中文解释百分号的含义、百分比与小数分数的转换，并给出换算表和三个生活例题，帮助你举一反三。,2026-12-18,index
+/zh/about,about,关于 Percent Calc — 这个工具由谁维护,了解 Percent Calc 由谁维护、为什么建立这个免费百分比计算器、如何用单元测试检查答案，以及发现错误时怎样通过公开问题页面提交报告。本站的编辑原则和复核日期也列在本页。,2026-12-18,index
+/zh/contact,contact,联系 Percent Calc — 报告计算问题,反馈计算错误、提出指南选题或咨询隐私问题。本页给出公开问题页面入口，并说明报告计算错误时需要附上的页面地址、输入数字和预期结果。本站不设联系表单，也不收集个人信息。,2026-12-18,index
+/zh/privacy,privacy,隐私政策 — Percent Calc,Percent Calc 如何处理信息：没有账号，不设置 Cookie，不使用统计或广告脚本。本页说明 Vercel 托管的标准访问日志、哪些数据我们完全不收集，以及如何联系我们。,2026-12-18,index
+/zh/terms,terms,使用条款 — Percent Calc,使用 Percent Calc 的规则：结果仅供参考，不构成财务、法律或医疗建议，本站不作任何形式的保证。条款说明可接受的使用方式、免责声明以及条款变更的通知方式，请仔细阅读。,2026-12-18,index
+/zh/changelog,changelog,更新日志 — Percent Calc,查看 Percent Calc 的变化记录：首次发布时间、计算器改进、例题更正与无障碍更新。每条更新都标注日期，并链接到对应的百分比计算器和指南，方便了解最近的改动。,2026-12-18,index

@@ -71,9 +71,7 @@ export function shingles(text: string, n = 8): Set<string> {
   const words = text
     .toLowerCase()
     .replace(/<[^>]+>/g, ' ')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean);
+    .match(/[a-z0-9]+|[\u4e00-\u9fff]/g) ?? [];
   const out = new Set<string>();
   if (words.length < n) {
     if (words.length) out.add(words.join(' '));

@@ -1,0 +1,9 @@
+---
+import HomePage from '../../components/HomePage.astro';
+import { pages } from '../../data/pages';
+
+const page = pages.find((p) => p.slug === '/zh');
+if (!page) throw new Error('Chinese home page metadata missing');
+---
+
+<HomePage page={page} />

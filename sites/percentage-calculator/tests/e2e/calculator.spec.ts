@@ -66,7 +66,7 @@ test.describe('Percent Calc core journeys', () => {
     expect(response.status()).toBe(404);
     const html = await response.text();
     expect(html).toContain('noindex');
-    expect(html).toContain('That page could not be found');
+    expect(html).toContain('Page not found · 页面未找到');
   });
 
   test('footer reaches About, Contact, Privacy and Terms', async ({ page }) => {
@@ -90,5 +90,40 @@ test.describe('Percent Calc core journeys', () => {
     expect(robots).toContain('index');
     const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(jsonLd.join(' ')).toContain('FAQPage');
+  });
+
+  test('language switch goes to the Chinese counterpart with hreflang', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.locator('a.lang-switch[hreflang="zh-CN"]').click();
+    await expect(page).toHaveURL(/\/zh$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.locator('h1')).toHaveText('几秒钟算出任何百分比');
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', /\/$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="zh-CN"]')).toHaveAttribute('href', /\/zh$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
+  });
+
+  test('Chinese calculator: 15% of 200 gives Chinese result', async ({ page }) => {
+    await page.goto('/zh/percentage-calculator');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.locator('h1')).toHaveText('解决你的百分比计算问题');
+    const form = page.locator('form[data-calc="percent-of"]');
+    await form.locator('input[name="percent"]').fill('15');
+    await form.locator('input[name="value"]').fill('200');
+    await form.getByRole('button').click();
+    await expect(form.locator('[data-result]')).toContainText('200 的 15% = 30');
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.join(' ')).toContain('FAQPage');
+    expect(jsonLd.join(' ')).toContain('"inLanguage":"zh-CN"');
+  });
+
+  test('Chinese guide has self canonical, English alternate and a working switch', async ({ page }) => {
+    await page.goto('/zh/guides/what-is-a-percentage');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/zh\/guides\/what-is-a-percentage$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', /\/guides\/what-is-a-percentage$/);
+    await page.locator('a.lang-switch[hreflang="en"]').click();
+    await expect(page).toHaveURL(/\/guides\/what-is-a-percentage$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 });

@@ -29,7 +29,6 @@ export function runGeoAudit(ctx: GeoAuditContext): AuditResult {
   };
 
   const indexable = snapshot.pages.filter((p) => !p.isNoindex);
-  const pageByPath = new Map(snapshot.pages.map((p) => [p.urlPath, p]));
   const core = indexable.filter((p) => {
     const specPage = spec.pages.find((s) => s.slug === p.urlPath);
     return specPage ? ['home', 'tool', 'guide'].includes(specPage.pageType) : false;
@@ -126,15 +125,20 @@ export function runGeoAudit(ctx: GeoAuditContext): AuditResult {
   );
 
   // ---- GEO-005: author / operator / contact --------------------------------
-  const aboutPage = pageByPath.get('/about');
-  const contactPage = pageByPath.get('/contact');
-  const operatorInAbout = Boolean(operator && aboutPage && aboutPage.mainText.includes(operator.name));
+  const pageTypeOf = (urlPath: string) => spec.pages.find((s) => s.slug === urlPath)?.pageType;
+  const aboutPages = snapshot.pages.filter((p) => pageTypeOf(p.urlPath) === 'about');
+  const contactPages = snapshot.pages.filter((p) => pageTypeOf(p.urlPath) === 'contact');
+  const operatorInAbout = Boolean(
+    operator && aboutPages.length > 0 && aboutPages.every((p) => p.mainText.includes(operator.name)),
+  );
   const operatorInFooter = Boolean(operator && snapshot.pages.some((p) => p.html.includes(operator.name)));
-  const contactUrlVisible = Boolean(operator?.contactUrl && contactPage?.html.includes(operator.contactUrl));
+  const contactUrlVisible = Boolean(
+    operator?.contactUrl && contactPages.length > 0 && contactPages.every((p) => p.html.includes(operator.contactUrl)),
+  );
   const authorProblems: string[] = [];
   if (!operator) authorProblems.push('SiteSpec 缺 operator');
   if (!operatorInAbout) authorProblems.push('About 页未出现 operator 名称');
-  if (!operatorInFooter) authorProblems.push('首页正文未出现 operator 名称');
+  if (!operatorInFooter) authorProblems.push('站内页面未出现 operator 名称');
   if (!contactUrlVisible) authorProblems.push('Contact 页未出现 contactUrl');
   add(
     'GEO-005',

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SiteSpecSchema, type ProjectConfig, type SiteSpec } from '@asf/contracts';
 import { assertSiteSlug } from '@asf/shared';
-import { percentFaq, percentPageContent } from './percent-content';
+import { faqByLocale, pageContentByLocale } from './percent-content';
 import { REVIEWED_AT } from './percentage-blueprint';
 
 const TEMPLATE_DIR = path.join(
@@ -103,8 +103,9 @@ export async function generatePercentageCalculatorSite(input: GenerateSiteInput)
 
   const content: Record<string, { intro: string; body: string }> = {};
   for (const p of spec.pages) {
-    const c = percentPageContent[p.slug];
-    if (!c) throw new Error(`No template content for page ${p.slug}`);
+    const dictionary = p.locale.toLowerCase().startsWith('zh') ? pageContentByLocale['zh-CN'] : pageContentByLocale.en;
+    const c = dictionary[p.slug];
+    if (!c) throw new Error(`No template content for page ${p.slug} (${p.locale})`);
     content[p.slug] = {
       intro: replaceTokens(c.intro, tokens),
       body: replaceTokens(c.body, tokens),
@@ -114,6 +115,7 @@ export async function generatePercentageCalculatorSite(input: GenerateSiteInput)
   const pagesMeta = spec.pages.map((p) => ({
     slug: p.slug,
     pageType: p.pageType,
+    locale: p.locale,
     title: p.title,
     description: p.metaDescription,
     h1: p.h1,
@@ -124,7 +126,9 @@ export async function generatePercentageCalculatorSite(input: GenerateSiteInput)
   const siteData = {
     name: spec.siteName,
     description: 'Free percentage calculator with three modes and plain-language guides.',
+    descriptionZh: '免费的百分比计算器，提供三种计算模式和通俗易懂的中文指南。',
     locale: spec.primaryLocale,
+    supportedLocales: spec.supportedLocales ?? [spec.primaryLocale, 'zh-CN'],
     reviewedAt,
     operator: {
       name: spec.operator?.name ?? spec.siteName,
@@ -145,6 +149,7 @@ export async function generatePercentageCalculatorSite(input: GenerateSiteInput)
       'export interface SitePageMeta {',
       '  slug: string;',
       '  pageType: string;',
+      '  locale: string;',
       '  title: string;',
       '  description: string;',
       '  h1: string;',
@@ -156,7 +161,7 @@ export async function generatePercentageCalculatorSite(input: GenerateSiteInput)
       '',
     ].join('\n'),
     'src/data/content.ts': `export const content: Record<string, { intro: string; body: string }> = ${JSON.stringify(content, null, 2)};\n`,
-    'src/data/faq.ts': `export const faq: Array<{ question: string; answer: string }> = ${JSON.stringify(percentFaq, null, 2)};\n`,
+    'src/data/faq.ts': `export const faqByLocale: Record<string, Array<{ question: string; answer: string }>> = ${JSON.stringify(faqByLocale, null, 2)};\n`,
     'package.json': JSON.stringify(
       {
         name: `@asf/site-${spec.projectSlug}`,

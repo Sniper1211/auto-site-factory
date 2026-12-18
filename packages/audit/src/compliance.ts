@@ -86,9 +86,10 @@ export async function runComplianceAudit(ctx: ComplianceAuditContext): Promise<A
   const pageByPath = new Map(snapshot.pages.map((p) => [p.urlPath, p]));
   const indexable = snapshot.pages.filter((p) => !p.isNoindex);
   const allText = indexable.map((p) => p.mainText).join('\n').toLowerCase();
-  const privacy = pageByPath.get('/privacy');
-  const terms = pageByPath.get('/terms');
-  const contact = pageByPath.get('/contact');
+  const pageTypeOf = (urlPath: string) => spec.pages.find((s) => s.slug === urlPath)?.pageType;
+  const privacyPages = snapshot.pages.filter((p) => pageTypeOf(p.urlPath) === 'privacy');
+  const termsPages = snapshot.pages.filter((p) => pageTypeOf(p.urlPath) === 'terms');
+  const contactPages = snapshot.pages.filter((p) => pageTypeOf(p.urlPath) === 'contact');
 
   // ---- COM-001 operator identity -------------------------------------------
   const operator = spec.operator;
@@ -108,44 +109,55 @@ export async function runComplianceAudit(ctx: ComplianceAuditContext): Promise<A
 
   // ---- COM-002 privacy policy ------------------------------------------------
   const privacyProblems: string[] = [];
-  if (!privacy) privacyProblems.push('缺 /privacy/ 页面');
-  else {
-    if (privacy.mainText.length < 300) privacyProblems.push(`privacy 正文仅 ${privacy.mainText.length} 字符`);
-    if (!/cookie/i.test(privacy.mainText)) privacyProblems.push('未说明 Cookie');
-    if (!/contact|issue/i.test(privacy.mainText)) privacyProblems.push('未说明联系方式');
-    if (spec.dataInventory.some((d) => d.collected) && !/vercel|hosting|host/i.test(privacy.mainText)) {
-      privacyProblems.push('有收集数据但未说明服务商');
+  if (privacyPages.length === 0) privacyProblems.push('缺 /privacy 页面');
+  for (const page of privacyPages) {
+    if (page.mainText.length < 300) privacyProblems.push(`${page.urlPath} 正文仅 ${page.mainText.length} 字符`);
+    if (!/cookie/i.test(page.mainText)) privacyProblems.push(`${page.urlPath} 未说明 Cookie`);
+    if (!/contact|issue|联系/i.test(page.mainText)) privacyProblems.push(`${page.urlPath} 未说明联系方式`);
+    if (spec.dataInventory.some((d) => d.collected) && !/vercel|hosting|host|托管/i.test(page.mainText)) {
+      privacyProblems.push(`${page.urlPath} 有收集数据但未说明服务商`);
     }
-    if (!/privacy/i.test(privacy.mainText)) privacyProblems.push('正文未提及隐私');
+    if (!/privacy|隐私/i.test(page.mainText)) privacyProblems.push(`${page.urlPath} 正文未提及隐私`);
   }
   add(
     'COM-002',
     '隐私政策真实、可执行、覆盖数据流',
     'high',
     privacyProblems.length ? 'fail' : 'pass',
-    privacyProblems.length ? privacyProblems : [`privacy 正文 ${privacy?.mainText.length} 字符，覆盖 Cookie/服务商/联系方式`],
+    privacyProblems.length
+      ? privacyProblems
+      : [`${privacyPages.length} 个语言版本 privacy 均覆盖 Cookie/服务商/联系方式（最短 ${Math.min(...privacyPages.map((p) => p.mainText.length))} 字符）`],
     '根据 data inventory 写清收集、Cookie、第三方服务与联系方式',
   );
 
   // ---- COM-003 terms / contact pages -----------------------------------------
+  const expectedTerms = spec.pages.filter((p) => p.pageType === 'terms');
+  const expectedContacts = spec.pages.filter((p) => p.pageType === 'contact');
+  const missingTerms = expectedTerms.filter((p) => !pageByPath.has(p.slug)).map((p) => p.slug);
+  const missingContacts = expectedContacts.filter((p) => !pageByPath.has(p.slug)).map((p) => p.slug);
   add(
     'COM-003',
-    'Terms 与 Contact 页面存在',
+    'Terms 与 Contact 页面在所有语言版本中存在',
     'high',
-    terms && contact ? 'pass' : 'fail',
-    terms && contact ? ['/terms/ 与 /contact/ 均已生成'] : [!terms ? '缺 /terms/' : 'terms ok', !contact ? '缺 /contact/' : 'contact ok'],
-    '按项目所在市场提供条款与联系页面',
+    missingTerms.length || missingContacts.length ? 'fail' : 'pass',
+    missingTerms.length || missingContacts.length
+      ? [...missingTerms.map((s) => `缺 ${s}`), ...missingContacts.map((s) => `缺 ${s}`)]
+      : [`${termsPages.length} 个 terms 与 ${contactPages.length} 个 contact 页面均已生成`],
+    '按项目所在市场与语言提供条款与联系页面',
   );
-  if (contact) {
+  if (contactPages.length > 0) {
+    const contactsWithUrl = contactPages.filter(
+      (p) => p.anchors.some((a) => a.href === operator?.contactUrl) || p.html.includes(operator?.contactUrl ?? '__none__'),
+    );
     add(
       'COM-004',
       'Contact 页给出可执行的公开联系方式',
       'medium',
-      contact.anchors.some((a) => a.href === operator?.contactUrl) || contact.html.includes(operator?.contactUrl ?? '__none__')
-        ? 'pass'
-        : 'fail',
-      [operator?.contactUrl ?? '无 contactUrl'],
-      '在 Contact 页给出真实的公开联系渠道',
+      contactsWithUrl.length === contactPages.length ? 'pass' : 'fail',
+      contactsWithUrl.length === contactPages.length
+        ? [`${contactPages.length} 个语言版本的 Contact 页均含 contactUrl`]
+        : contactPages.filter((p) => !contactsWithUrl.includes(p)).map((p) => `${p.urlPath} 缺 contactUrl`),
+      '在每个语言的 Contact 页给出真实的公开联系渠道',
     );
   }
 
@@ -163,7 +175,9 @@ export async function runComplianceAudit(ctx: ComplianceAuditContext): Promise<A
   if (inventory.length === 0) inventoryProblems.push('dataInventory 为空');
   const collectedThirdParties = inventory.filter((d) => d.collected).map((d) => d.thirdParty).filter(Boolean);
   for (const tp of collectedThirdParties) {
-    if (!privacy || !new RegExp(tp!, 'i').test(privacy.mainText)) inventoryProblems.push(`隐私页未提到第三方 ${tp}`);
+    for (const page of privacyPages) {
+      if (!new RegExp(tp!, 'i').test(page.mainText)) inventoryProblems.push(`${page.urlPath} 未提到第三方 ${tp}`);
+    }
   }
   if (externalScripts.length > 0 && inventory.every((d) => !d.collected)) {
     inventoryProblems.push(`发现 ${externalScripts.length} 个外部脚本/样式但 dataInventory 称未收集`);
@@ -262,13 +276,13 @@ export async function runComplianceAudit(ctx: ComplianceAuditContext): Promise<A
   );
 
   // ---- COM-012 policy pages should be substantive ----------------------------
-  const policyTooThin = [privacy, terms].filter((p) => p && p.wordCount < 150).map((p) => p!.urlPath);
+  const policyTooThin = [...privacyPages, ...termsPages].filter((p) => p.wordCount < 150).map((p) => p.urlPath);
   add(
     'COM-012',
     '政策页面不是模板填充（字数与页面内容充足）',
     'medium',
     policyTooThin.length ? 'fail' : 'pass',
-    policyTooThin.length ? policyTooThin : [`privacy ${privacy?.wordCount} 词，terms ${terms?.wordCount} 词`],
+    policyTooThin.length ? policyTooThin : [`${privacyPages.length + termsPages.length} 个 policy 页面均不少于 150 词`],
     '按实际数据流与运营主体填写政策，不要只放空模板',
   );
 

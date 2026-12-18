@@ -143,7 +143,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
     { category: 'form_submissions', collected: false, purpose: 'There is no contact form or account system.' },
   ];
 
-  const pages: PageSpec[] = [
+  const pagesEn: PageSpec[] = [
     page({
       slug: '/',
       pageType: 'home',
@@ -255,13 +255,139 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
     }),
   ];
 
+  // Simplified Chinese is bundled with every generated site; English stays primary
+  // at the root and Chinese lives under /zh. Human-written copy for these slugs
+  // lives in percent-content-zh.ts.
+  const pagesZh: PageSpec[] = [
+    page({
+      slug: '/zh',
+      pageType: 'home',
+      locale: 'zh-CN',
+      title: '百分比计算器 — 快速解决百分比问题',
+      metaDescription:
+        '使用免费的百分比计算器，求一个数的百分之几、一个数占另一个数的百分比，以及两个数值之间的百分比增减。每一步显示所用公式，结果可自行验算，无需注册，没有广告。',
+      h1: '几秒钟算出任何百分比',
+      userIntent: '了解网站用途，并一步进入百分比计算器。',
+      uniqueValue: '用通俗的中文概述三种百分比问题并给出可验算的例子，同时提供进入计算器和指南的直接入口。',
+      primaryKeyword: '百分比计算器',
+      targetKeywords: ['百分比计算器', '百分数计算'],
+      schemaTypes: ['WebSite'],
+    }),
+    page({
+      slug: '/zh/percentage-calculator',
+      pageType: 'tool',
+      locale: 'zh-CN',
+      title: '百分比计算器：三种百分比问题一次解决',
+      metaDescription:
+        '三种常见百分比计算同页完成：求一个数的百分之几、已知部分求占比，以及两个数值之间的增减。输入数字即得答案，同时给出公式和验算例子，整体为零等边界情况会明确提示。',
+      h1: '解决你的百分比计算问题',
+      userIntent: '快速计算百分比并核对每一步使用的公式。',
+      uniqueValue: '同一页面提供三个带中文标签的计算表单，每个都显示公式、例题和边界情况说明。',
+      primaryKeyword: '百分比计算器',
+      targetKeywords: ['百分比计算器', '百分比变化计算器', '占比计算'],
+      schemaTypes: ['WebApplication', 'FAQPage'],
+      evidence: [e1],
+    }),
+    page({
+      slug: '/zh/guides/percentage-change',
+      pageType: 'guide',
+      locale: 'zh-CN',
+      title: '百分比增减怎么算？公式、例题与常见错误',
+      metaDescription:
+        '用公式和例题讲清百分比增减：先求新旧数值之差，再除以原值乘以 100。文章解释增减为何不对称、百分比和百分点的区别，以及起点为零时的处理方式，并附计算器链接。',
+      h1: '百分比变化是怎么计算的',
+      userIntent: '学会计算两个数值之间的增减幅度，并选对基数。',
+      uniqueValue: '中文讲解增长与下降的不对称、百分比与百分点的区别，以及四个常见错误和自查方法。',
+      targetKeywords: ['百分比变化公式', '百分比增减'],
+      schemaTypes: ['Article'],
+      evidence: [e1, e2],
+    }),
+    page({
+      slug: '/zh/guides/what-is-a-percentage',
+      pageType: 'guide',
+      locale: 'zh-CN',
+      title: '什么是百分比？一份通俗易懂的入门指南',
+      metaDescription:
+        '百分比表示把一个整体平均分成一百份后取其中几份。本文用通俗中文解释百分号的含义、百分比与小数分数的转换，并给出换算表和三个生活例题，帮助你举一反三。',
+      h1: '百分比到底是什么意思？',
+      userIntent: '理解百分比的含义并在百分比、小数、分数之间转换。',
+      uniqueValue: '包含中文换算表、三个日常例题、倒推整体的自查方法，以及大于 100% 和负数百分比的解释。',
+      targetKeywords: ['什么是百分比', '百分数定义'],
+      schemaTypes: ['Article'],
+      evidence: [e1, e2],
+    }),
+    page({
+      slug: '/zh/about',
+      pageType: 'about',
+      locale: 'zh-CN',
+      title: '关于 Percent Calc — 这个工具由谁维护',
+      metaDescription:
+        '了解 Percent Calc 由谁维护、为什么建立这个免费百分比计算器、如何用单元测试检查答案，以及发现错误时怎样通过公开问题页面提交报告。本站的编辑原则和复核日期也列在本页。',
+      h1: '关于 Percent Calc',
+      userIntent: '了解网站由谁维护、如何验证计算结果和编辑原则。',
+      uniqueValue: '公开运营主体、单元测试流程、复核日期，并说明本站不提供哪些类型的建议。',
+      schemaTypes: ['WebPage'],
+    }),
+    page({
+      slug: '/zh/contact',
+      pageType: 'contact',
+      locale: 'zh-CN',
+      title: '联系 Percent Calc — 报告计算问题',
+      metaDescription:
+        '反馈计算错误、提出指南选题或咨询隐私问题。本页给出公开问题页面入口，并说明报告计算错误时需要附上的页面地址、输入数字和预期结果。本站不设联系表单，也不收集个人信息。',
+      h1: '不用表单也能联系我们',
+      userIntent: '找到可用的公开联系渠道并知道如何描述计算问题。',
+      uniqueValue: '给出公开问题页面链接、复现计算问题所需的信息，以及不设联系表单的隐私说明。',
+      schemaTypes: ['WebPage'],
+    }),
+    page({
+      slug: '/zh/privacy',
+      pageType: 'privacy',
+      locale: 'zh-CN',
+      title: '隐私政策 — Percent Calc',
+      metaDescription:
+        'Percent Calc 如何处理信息：没有账号，不设置 Cookie，不使用统计或广告脚本。本页说明 Vercel 托管的标准访问日志、哪些数据我们完全不收集，以及如何联系我们。',
+      h1: '隐私政策',
+      userIntent: '了解本站收集与不收集哪些数据，以及第三方服务。',
+      uniqueValue: '用中文列出数据清单：无 Cookie、无统计、无广告，并点名托管服务商 Vercel 及其日志处理方式。',
+      schemaTypes: ['WebPage'],
+      evidence: [e3],
+    }),
+    page({
+      slug: '/zh/terms',
+      pageType: 'terms',
+      locale: 'zh-CN',
+      title: '使用条款 — Percent Calc',
+      metaDescription:
+        '使用 Percent Calc 的规则：结果仅供参考，不构成财务、法律或医疗建议，本站不作任何形式的保证。条款说明可接受的使用方式、免责声明以及条款变更的通知方式，请仔细阅读。',
+      h1: '使用条款',
+      userIntent: '了解使用本站的规则、免责声明和可接受的使用方式。',
+      uniqueValue: '用平实中文写明参考用途、不作保证、可接受使用和条款变更方式，针对本计算器工具而写。',
+      schemaTypes: ['WebPage'],
+    }),
+    page({
+      slug: '/zh/changelog',
+      pageType: 'changelog',
+      locale: 'zh-CN',
+      title: '更新日志 — Percent Calc',
+      metaDescription:
+        '查看 Percent Calc 的变化记录：首次发布时间、计算器改进、例题更正与无障碍更新。每条更新都标注日期，并链接到对应的百分比计算器和指南，方便了解最近的改动。',
+      h1: '更新日志',
+      userIntent: '查看计算器与页面的带日期变更记录。',
+      uniqueValue: '记录首次发布时的功能、指南、法律页面和无障碍复核，并链接到相关中文页面。',
+      schemaTypes: ['WebPage'],
+    }),
+  ];
+
+  const pages: PageSpec[] = [...pagesEn, ...pagesZh];
+
   const candidate: SiteSpec = {
     projectSlug: ctx.projectSlug,
     siteName: ctx.siteName ?? 'Percent Calc',
     siteType: 'calculator',
     framework: 'astro',
     primaryLocale: ctx.locale ?? 'en',
-    supportedLocales: [ctx.locale ?? 'en'],
+    supportedLocales: Array.from(new Set([ctx.locale ?? 'en', 'zh-CN'])),
     targetCountries: ctx.targetCountries ?? ['US'],
     audience:
       'English-speaking students, shoppers, and office workers who need a quick, reliable percentage answer without installing an app.',
@@ -307,6 +433,8 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       'At a 375px viewport a user can calculate 20% of 80 and see “16”.',
       'The homepage and calculator return 200, have one H1, and expose a self-referencing canonical URL.',
       'About, Contact, Privacy, and Terms are reachable from the footer of every page.',
+      'Every English page has a Chinese counterpart under /zh, hreflang alternates are present, and the language switch leads to the translated page.',
+      'The Chinese calculator page returns a correct result for 15% of 200 (= 30) and shows Chinese UI text.',
     ],
     operator: {
       name: ctx.operatorName,

@@ -1,20 +1,41 @@
 ---
 import { site } from '../data/site';
+import { getUi, localizedPath, counterpartPath, htmlLangFor } from '../lib/i18n';
+
+interface Props {
+  locale: string;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = getUi(locale);
+const l = (path: string) => localizedPath(locale, path);
+const switchHref = counterpartPath(slug);
+const switchLang = htmlLangFor(switchHref.startsWith('/zh') ? 'zh-CN' : 'en');
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label={`${site.name} home`}>
+    <a class="brand" href={l('/')} aria-label={`${site.name} home`}>
       <span class="brand-mark" aria-hidden="true">%</span>
       <span>{site.name}</span>
     </a>
-    <nav aria-label="Primary">
+    <nav aria-label={t.primaryNav}>
       <ul>
-        <li><a href="/percentage-calculator">Calculator</a></li>
-        <li><a href="/guides/what-is-a-percentage">Percent basics</a></li>
-        <li><a href="/guides/percentage-change">Percent change</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/contact">Contact</a></li>
+        <li><a href={l('/percentage-calculator')}>{t.nav.calculator}</a></li>
+        <li><a href={l('/guides/what-is-a-percentage')}>{t.nav.basics}</a></li>
+        <li><a href={l('/guides/percentage-change')}>{t.nav.change}</a></li>
+        <li><a href={l('/about')}>{t.nav.about}</a></li>
+        <li><a href={l('/contact')}>{t.nav.contact}</a></li>
+        <li>
+          <a
+            class="lang-switch"
+            href={switchHref}
+            hreflang={switchLang}
+            lang={switchLang}
+            aria-label={t.languageSwitchAria}>{t.languageLabel}</a
+          >
+        </li>
       </ul>
     </nav>
   </div>

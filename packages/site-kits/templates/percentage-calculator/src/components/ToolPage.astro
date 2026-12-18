@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from './Calculator.astro';
+import { content } from '../data/content';
+import { faqByLocale } from '../data/faq';
+import { site } from '../data/site';
+import { getUi, uiLocale } from '../lib/i18n';
+import type { SitePageMeta } from '../data/pages';
+
+interface Props {
+  page: SitePageMeta;
+}
+
+const { page } = Astro.props;
+const c = content[page.slug];
+if (!c) throw new Error(`missing calculator content for ${page.slug}`);
+const t = getUi(page.locale);
+const faq = faqByLocale[page.locale] ?? faqByLocale['en'] ?? [];
+const url = new URL(page.slug, Astro.site ?? 'http://localhost:4321').href;
+const appName = uiLocale(page.locale) === 'zh' ? '百分比计算器' : 'Percentage Calculator';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: appName,
+    url,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: page.description,
+    inLanguage: page.locale,
+    dateModified: site.reviewedAt,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd} locale={page.locale} slug={page.slug}>
+  <div class="wrap">
+    <article class="prose">
+      <p class="eyebrow">{t.toolEyebrow}</p>
+      <h1>{page.h1}</h1>
+      <Fragment set:html={c.intro} />
+      <Calculator locale={page.locale} />
+      <Fragment set:html={c.body} />
+      <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading">{t.faqHeading}</h2>
+        {
+          faq.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
+      </section>
+      <p class="reviewed">
+        {t.lastReviewed}: <time datetime={site.reviewedAt}>{site.reviewedAt}</time>
+      </p>
+    </article>
+  </div>
+</BaseLayout>

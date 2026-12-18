@@ -3,23 +3,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Page not found — Percent Calc"
-  description="The page you requested does not exist. Use the links below to reach the percentage calculator, the guides, or the about page."
+  title="Page not found · 页面未找到 — Percent Calc"
+  description="The page you requested does not exist. 你访问的页面不存在。Use the links below to reach the percentage calculator, the guides, or the homepage."
+  locale="en"
+  slug=""
   noindex
   canonical={null}
 >
   <div class="wrap">
     <article class="prose error-page">
       <p class="eyebrow">404</p>
-      <h1>That page could not be found</h1>
+      <h1>Page not found · 页面未找到</h1>
       <p class="lede">
-        The address you followed may be mistyped, or the page may have moved. None of your data was affected.
+        The address you followed may be mistyped, or the page may have moved. 你访问的地址可能有误，或者页面已经移动。你的数据没有受到影响。
       </p>
       <ul class="link-list">
-        <li><a href="/percentage-calculator">Open the percentage calculator</a></li>
-        <li><a href="/guides/what-is-a-percentage">Read: What is a percentage?</a></li>
-        <li><a href="/guides/percentage-change">Read: Percentage change</a></li>
-        <li><a href="/">Return to the homepage</a></li>
+        <li><a href="/percentage-calculator">Open the percentage calculator · 打开百分比计算器</a></li>
+        <li><a href="/zh/percentage-calculator">中文百分比计算器</a></li>
+        <li><a href="/guides/what-is-a-percentage">Read: What is a percentage? · 什么是百分比</a></li>
+        <li><a href="/">Return to the homepage · 返回英文首页</a></li>
+        <li><a href="/zh">返回中文首页</a></li>
       </ul>
     </article>
   </div>

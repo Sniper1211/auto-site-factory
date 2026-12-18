@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content } from '../data/content';
+import { site } from '../data/site';
+import { getUi, localizedPath } from '../lib/i18n';
+import type { SitePageMeta } from '../data/pages';
+
+interface Props {
+  page: SitePageMeta;
+}
+
+const { page } = Astro.props;
+const c = content[page.slug];
+if (!c) throw new Error(`missing home content for ${page.slug}`);
+const t = getUi(page.locale);
+const url = new URL(page.slug, Astro.site ?? 'http://localhost:4321').href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url,
+    description: page.description,
+    inLanguage: page.locale,
+  },
+];
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={jsonLd} locale={page.locale} slug={page.slug}>
+  <section class="wrap hero">
+    <p class="eyebrow">{t.heroEyebrow}</p>
+    <h1>{page.h1}</h1>
+    <Fragment set:html={c.intro} />
+    <div class="actions">
+      <a class="button" href={localizedPath(page.locale, '/percentage-calculator')}>{t.heroCtaPrimary}</a>
+      <a class="button button-secondary" href={localizedPath(page.locale, '/guides/what-is-a-percentage')}>{t.heroCtaSecondary}</a>
+    </div>
+  </section>
+  <div class="wrap prose">
+    <Fragment set:html={c.body} />
+    <p class="reviewed">
+      {t.lastReviewed}: <time datetime={site.reviewedAt}>{site.reviewedAt}</time>
+    </p>
+  </div>
+</BaseLayout>

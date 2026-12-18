@@ -7,7 +7,7 @@ import {
   PERCENTAGE_EVIDENCE_IDS,
   buildPercentageCalculatorSpec,
   generatePercentageCalculatorSite,
-  percentPageContent,
+  pageContentByLocale,
 } from '@asf/site-kits';
 
 const spec = buildPercentageCalculatorSpec({
@@ -40,8 +40,9 @@ describe('percentage-calculator blueprint', () => {
     for (const p of spec.pages) {
       expect(p.title.length).toBeGreaterThanOrEqual(10);
       expect(p.title.length).toBeLessThanOrEqual(60);
-      expect(p.metaDescription.length).toBeGreaterThanOrEqual(120);
-      expect(p.metaDescription.length).toBeLessThanOrEqual(160);
+      const isCjk = (p.metaDescription.match(/[\u4e00-\u9fff]/g)?.length ?? 0) >= 10;
+      expect(p.metaDescription.length).toBeGreaterThanOrEqual(isCjk ? 60 : 120);
+      expect(p.metaDescription.length).toBeLessThanOrEqual(isCjk ? 110 : 160);
       expect(p.h1).not.toBe(p.title);
     }
   });
@@ -49,13 +50,28 @@ describe('percentage-calculator blueprint', () => {
   it('every page has content and every evidence reference resolves', () => {
     const ids = new Set(spec.evidences.map((e) => e.id));
     for (const p of spec.pages) {
-      expect(percentPageContent[p.slug]).toBeTruthy();
+      const dictionary = p.locale.startsWith('zh') ? pageContentByLocale['zh-CN'] : pageContentByLocale.en;
+      expect(dictionary[p.slug], `${p.locale} ${p.slug}`).toBeTruthy();
       for (const ref of p.evidence) expect(ids.has(ref.evidenceId)).toBe(true);
     }
     for (const c of spec.claims) {
       for (const id of c.evidenceIds) expect(ids.has(id)).toBe(true);
     }
     expect(spec.evidences.map((e) => e.id)).toContain(PERCENTAGE_EVIDENCE_IDS.mathIsFun);
+  });
+
+  it('ships a Chinese counterpart for every English page (English stays primary)', () => {
+    expect(spec.primaryLocale).toBe('en');
+    expect(spec.supportedLocales).toEqual(expect.arrayContaining(['en', 'zh-CN']));
+    const enPages = spec.pages.filter((p) => p.locale === 'en');
+    const zhPages = spec.pages.filter((p) => p.locale === 'zh-CN');
+    expect(enPages.length).toBe(9);
+    expect(zhPages.length).toBe(9);
+    for (const en of enPages) {
+      expect(zhPages.some((zh) => zh.pageType === en.pageType && zh.slug.startsWith('/zh'))).toBe(true);
+      expect(en.slug.startsWith('/zh')).toBe(false);
+    }
+    expect(spec.pages.filter((p) => p.slug.startsWith('/zh')).length).toBe(9);
   });
 
   it('ships 3 calculator modes and edge-case test cases', () => {
@@ -90,6 +106,9 @@ describe('generator safety and output', () => {
         'src/pages/percentage-calculator/index.astro',
         'src/lib/percentage.ts',
         'src/pages/404.astro',
+        'src/pages/zh/index.astro',
+        'src/pages/zh/percentage-calculator/index.astro',
+        'src/lib/i18n.ts',
         '页面清单.csv',
         '.asf-generated.json',
       ]) {

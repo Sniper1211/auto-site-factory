@@ -96,7 +96,7 @@ function pageLinks(page: SnapshotPage, baseUrl: string, known: Set<string>): str
 }
 
 function normalizeText(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 export function runSeoAudit(ctx: SeoAuditContext): AuditResult {
@@ -153,7 +153,12 @@ export function runSeoAudit(ctx: SeoAuditContext): AuditResult {
   // ---- SEO-002 title ------------------------------------------------------
   const missingTitles = indexable.filter((p) => !p.title).map((p) => p.urlPath);
   const titleBuckets = new Map<string, string[]>();
-  for (const p of indexable) if (p.title) titleBuckets.set(p.title, [...(titleBuckets.get(p.title) ?? []), p.urlPath]);
+  for (const p of indexable) {
+    if (p.title) {
+      const key = `${(p.lang ?? 'en').toLowerCase().split('-')[0]}|${p.title}`;
+      titleBuckets.set(key, [...(titleBuckets.get(key) ?? []), p.urlPath]);
+    }
+  }
   const dupTitles = [...titleBuckets.entries()].filter(([, list]) => list.length > 1);
   add(
     'SEO-002',
@@ -161,7 +166,7 @@ export function runSeoAudit(ctx: SeoAuditContext): AuditResult {
     'high',
     missingTitles.length || dupTitles.length ? 'fail' : 'pass',
     missingTitles.length || dupTitles.length
-      ? [...missingTitles.map((s) => `缺 title: ${s}`), ...dupTitles.map(([t, l]) => `重复: “${t}” ×${l.length} (${l.join(', ')})`)]
+      ? [...missingTitles.map((s) => `缺 title: ${s}`), ...dupTitles.map(([k, l]) => `重复: “${k.split('|').slice(1).join('|')}” ×${l.length} (${l.join(', ')})`)]
       : [`${indexable.length} 个可索引页 title 均存在且唯一`],
     '为每个页面写独立 title',
   );
@@ -180,7 +185,12 @@ export function runSeoAudit(ctx: SeoAuditContext): AuditResult {
   // ---- SEO-003 meta description ------------------------------------------
   const missingDesc = indexable.filter((p) => !p.metaDescription).map((p) => p.urlPath);
   const descBuckets = new Map<string, string[]>();
-  for (const p of indexable) if (p.metaDescription) descBuckets.set(p.metaDescription, [...(descBuckets.get(p.metaDescription) ?? []), p.urlPath]);
+  for (const p of indexable) {
+    if (p.metaDescription) {
+      const key = `${(p.lang ?? 'en').toLowerCase().split('-')[0]}|${p.metaDescription}`;
+      descBuckets.set(key, [...(descBuckets.get(key) ?? []), p.urlPath]);
+    }
+  }
   const dupDesc = [...descBuckets.entries()].filter(([, list]) => list.length > 1);
   add(
     'SEO-003',
@@ -192,16 +202,22 @@ export function runSeoAudit(ctx: SeoAuditContext): AuditResult {
       : [`${indexable.length} 个可索引页 description 均存在且唯一`],
     '为每个页面写独立的 meta description',
   );
-  const badDescLength = indexable.filter((p) => p.metaDescription && (p.metaDescription.length < 120 || p.metaDescription.length > 160));
+  const isCjkText = (value: string) => (value.match(/[\u4e00-\u9fff]/g)?.length ?? 0) >= 10;
+  const descBounds = (value: string): [number, number] => (isCjkText(value) ? [60, 110] : [120, 160]);
+  const badDescLength = indexable.filter((p) => {
+    if (!p.metaDescription) return false;
+    const [min, max] = descBounds(p.metaDescription);
+    return p.metaDescription.length < min || p.metaDescription.length > max;
+  });
   add(
     'SEO-003L',
-    'Meta description 长度 120–160 字符',
+    'Meta description 长度：英文 120–160 / 中文 60–110 字符',
     'high',
     badDescLength.length ? 'fail' : 'pass',
     badDescLength.length
       ? badDescLength.map((p) => `${p.urlPath} description ${p.metaDescription!.length} 字符`)
-      : [`范围 ${Math.min(...indexable.map((p) => p.metaDescription?.length ?? 0))}–${Math.max(...indexable.map((p) => p.metaDescription?.length ?? 0))} 字符`],
-    '把 description 控制在 120–160 字符',
+      : [`${indexable.length} 个页面 description 长度均在对应语言区间内`],
+    '把 description 控制在对应语言区间（英文 120–160，中文 60–110）',
   );
 
   // ---- SEO-004 H1 ----------------------------------------------------------
@@ -522,19 +538,43 @@ export function runSeoAudit(ctx: SeoAuditContext): AuditResult {
     if (!p.lang) return true;
     return !/^[a-z]{2,3}(?:-[A-Za-z]{2,4})?$/.test(p.lang);
   });
-  const langMismatch = indexable.filter(
-    (p) => p.lang && p.lang.toLowerCase().split('-')[0] !== spec.primaryLocale.toLowerCase().split('-')[0],
-  );
+  const langMismatch = indexable.filter((p) => {
+    const expected = specBySlug.get(p.urlPath)?.locale ?? spec.primaryLocale;
+    return p.lang && p.lang.toLowerCase().split('-')[0] !== expected.toLowerCase().split('-')[0];
+  });
   add(
     'SEO-019',
-    '<html lang> 合法且与主语言一致',
+    '<html lang> 合法且与页面语言一致',
     'medium',
     langIssues.length || langMismatch.length ? 'fail' : 'pass',
     langIssues.length || langMismatch.length
       ? [...langIssues.map((p) => `${p.urlPath} lang 缺失或非法`), ...langMismatch.map((p) => `${p.urlPath} lang=${p.lang}`)]
-      : [`全部 ${indexable.length} 个页面 lang="${spec.primaryLocale}"`],
-    '把 lang 设置为 BCP47 语言标签',
+      : [`${indexable.length} 个页面 lang 均与各自 SiteSpec.locale 一致`],
+    '把 lang 设置为 BCP47 语言标签并逐语言匹配',
   );
+
+  // ---- SEO-025 hreflang alternates (bilingual sites) ------------------------
+  const localeCount = new Set(specPages.map((p) => p.locale.toLowerCase().split('-')[0])).size;
+  if (localeCount > 1) {
+    const missingAlternates = indexable
+      .filter(
+        (p) =>
+          !p.html.includes('hreflang="en"') ||
+          !p.html.includes('hreflang="zh-CN"') ||
+          !p.html.includes('hreflang="x-default"'),
+      )
+      .map((p) => p.urlPath);
+    add(
+      'SEO-025',
+      '多语言页面具备 hreflang 互链（en / zh-CN / x-default）',
+      'high',
+      missingAlternates.length ? 'fail' : 'pass',
+      missingAlternates.length
+        ? listEvidence(missingAlternates.map((s) => `缺 hreflang: ${s}`))
+        : [`${indexable.length} 个页面均含 en、zh-CN 互链及 x-default`],
+      '为每个语言版本输出指向对应译文的 hreflang，并声明 x-default',
+    );
+  }
 
   // ---- SEO-021 paragraph presence ------------------------------------------
   const thinPages = indexable.filter((p) => p.paragraphCount < 2).map((p) => `${p.urlPath} ${p.paragraphCount} 段`);

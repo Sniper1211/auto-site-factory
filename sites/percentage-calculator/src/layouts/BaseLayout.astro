@@ -3,10 +3,14 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
+import { pages } from '../data/pages';
+import { getUi, htmlLangFor, counterpartPath } from '../lib/i18n';
 
 interface Props {
   title: string;
   description: string;
+  locale?: string;
+  slug?: string;
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
   canonical?: string | null;
@@ -15,24 +19,40 @@ interface Props {
 const {
   title,
   description,
+  locale = site.locale,
+  slug = '',
   jsonLd = [],
   noindex = false,
   canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:4321').href,
 } = Astro.props;
+const t = getUi(locale);
+const htmlLang = htmlLangFor(locale);
+const alternatePages =
+  !noindex && slug
+    ? pages.filter((p) => p.indexable && (p.slug === slug || p.slug === counterpartPath(slug)))
+    : [];
+const alternateLinks = alternatePages.map((p) => ({
+  hreflang: htmlLangFor(p.locale),
+  href: new URL(p.slug, Astro.site ?? 'http://localhost:4321').href,
+}));
+const xDefault = alternateLinks.find((a) => a.hreflang === 'en')?.href;
 const jsonLdSafe = jsonLd.map((item) => JSON.stringify(item).replace(/</g, '\\u003c'));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {alternateLinks.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={htmlLang === 'zh-CN' ? 'zh_CN' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
@@ -44,9 +64,9 @@ const jsonLdSafe = jsonLd.map((item) => JSON.stringify(item).replace(/</g, '\\u0
     {jsonLdSafe.map((text) => <script type="application/ld+json" set:html={text} />)}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <SiteHeader locale={locale} slug={slug} />
     <main id="main"><slot /></main>
-    <SiteFooter />
+    <SiteFooter locale={locale} slug={slug} />
   </body>
 </html>

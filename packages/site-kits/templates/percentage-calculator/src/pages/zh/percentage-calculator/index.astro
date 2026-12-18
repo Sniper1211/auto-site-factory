@@ -1,0 +1,9 @@
+---
+import ToolPage from '../../../components/ToolPage.astro';
+import { pages } from '../../../data/pages';
+
+const page = pages.find((p) => p.slug === '/zh/percentage-calculator');
+if (!page) throw new Error('Chinese calculator page metadata missing');
+---
+
+<ToolPage page={page} />

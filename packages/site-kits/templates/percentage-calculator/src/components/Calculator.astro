@@ -1,58 +1,64 @@
 ---
-// Three accessible forms. All arithmetic is imported from src/lib/percentage.ts,
-// the same module that has the unit tests.
+import { getUi } from '../lib/i18n';
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const t = getUi(locale).calculator;
 ---
 
-<section class="calculator" aria-labelledby="calculator-heading">
-  <h2 id="calculator-heading">Use the calculator</h2>
-  <p class="calc-hint">All three functions run in your browser. Nothing you type is sent anywhere.</p>
+<section class="calculator" aria-labelledby="calculator-heading" data-locale={locale}>
+  <h2 id="calculator-heading">{t.heading}</h2>
+  <p class="calc-hint">{t.hint}</p>
 
   <div class="calc-grid">
     <form class="calc-card" data-calc="percent-of" novalidate>
-      <h3>What is X% of Y?</h3>
+      <h3>{t.whatIsTitle}</h3>
       <div class="field">
-        <label for="po-percent">Percentage (X)</label>
+        <label for="po-percent">{t.percentLabel}</label>
         <div class="input-row">
           <input id="po-percent" name="percent" type="number" inputmode="decimal" step="any" placeholder="15" required />
           <span aria-hidden="true">%</span>
         </div>
       </div>
       <div class="field">
-        <label for="po-value">Value (Y)</label>
+        <label for="po-value">{t.valueLabel}</label>
         <input id="po-value" name="value" type="number" inputmode="decimal" step="any" placeholder="200" required />
       </div>
-      <button type="submit">Calculate X% of Y</button>
-      <p class="calc-result" data-result aria-live="polite">Enter both values to see the result.</p>
+      <button type="submit">{t.buttonPercentOf}</button>
+      <p class="calc-result" data-result aria-live="polite">{t.placeholder}</p>
       <p class="calc-error" data-error role="alert" hidden></p>
     </form>
 
     <form class="calc-card" data-calc="what-percent" novalidate>
-      <h3>X is what percent of Y?</h3>
+      <h3>{t.whatPercentTitle}</h3>
       <div class="field">
-        <label for="wp-part">Part (X)</label>
+        <label for="wp-part">{t.partLabel}</label>
         <input id="wp-part" name="part" type="number" inputmode="decimal" step="any" placeholder="30" required />
       </div>
       <div class="field">
-        <label for="wp-whole">Whole (Y)</label>
+        <label for="wp-whole">{t.wholeLabel}</label>
         <input id="wp-whole" name="whole" type="number" inputmode="decimal" step="any" placeholder="200" required />
       </div>
-      <button type="submit">Calculate the percentage</button>
-      <p class="calc-result" data-result aria-live="polite">Enter both values to see the result.</p>
+      <button type="submit">{t.buttonWhatPercent}</button>
+      <p class="calc-result" data-result aria-live="polite">{t.placeholder}</p>
       <p class="calc-error" data-error role="alert" hidden></p>
     </form>
 
     <form class="calc-card" data-calc="percent-change" novalidate>
-      <h3>Percentage increase or decrease</h3>
+      <h3>{t.changeTitle}</h3>
       <div class="field">
-        <label for="pc-from">Starting value</label>
+        <label for="pc-from">{t.startLabel}</label>
         <input id="pc-from" name="from" type="number" inputmode="decimal" step="any" placeholder="200" required />
       </div>
       <div class="field">
-        <label for="pc-to">Ending value</label>
+        <label for="pc-to">{t.endLabel}</label>
         <input id="pc-to" name="to" type="number" inputmode="decimal" step="any" placeholder="250" required />
       </div>
-      <button type="submit">Calculate the change</button>
-      <p class="calc-result" data-result aria-live="polite">Enter both values to see the result.</p>
+      <button type="submit">{t.buttonChange}</button>
+      <p class="calc-result" data-result aria-live="polite">{t.placeholder}</p>
       <p class="calc-error" data-error role="alert" hidden></p>
     </form>
   </div>
@@ -60,6 +66,22 @@
 
 <script>
   import { formatNumber, percentChange, percentOf, whatPercent } from '../lib/percentage';
+
+  const messages = {
+    en: {
+      required: 'Enter a number in both fields.',
+      wholeZero: 'The whole cannot be zero. A percentage of zero is undefined.',
+      startZero: 'The starting value cannot be zero. Percentage change from zero is undefined.',
+    },
+    zh: {
+      required: '请在两个输入框中都填入数字。',
+      wholeZero: '整体不能为零，零的百分比没有定义。',
+      startZero: '起始值不能为零，从零开始的百分比变化没有定义。',
+    },
+  } as const;
+
+  const lang = (document.documentElement.lang || 'en').startsWith('zh') ? 'zh' : 'en';
+  const m = messages[lang];
 
   function readNumber(form: HTMLFormElement, name: string): number | null {
     const field = form.elements.namedItem(name);
@@ -80,7 +102,7 @@
       const fail = (message: string) => {
         errorEl.hidden = false;
         errorEl.textContent = message;
-        resultEl.textContent = 'No result yet.';
+        resultEl.textContent = lang === 'zh' ? '暂无结果。' : 'No result yet.';
       };
       errorEl.hidden = true;
       errorEl.textContent = '';
@@ -88,29 +110,46 @@
       if (kind === 'percent-of') {
         const percent = readNumber(form, 'percent');
         const value = readNumber(form, 'value');
-        if (percent === null || value === null) return fail('Enter a number in both fields.');
-        resultEl.textContent = `${formatNumber(percent)}% of ${formatNumber(value)} = ${formatNumber(percentOf(percent, value))}`;
+        if (percent === null || value === null) return fail(m.required);
+        resultEl.textContent =
+          lang === 'zh'
+            ? `${formatNumber(value)} 的 ${formatNumber(percent)}% = ${formatNumber(percentOf(percent, value))}`
+            : `${formatNumber(percent)}% of ${formatNumber(value)} = ${formatNumber(percentOf(percent, value))}`;
         return;
       }
 
       if (kind === 'what-percent') {
         const part = readNumber(form, 'part');
         const whole = readNumber(form, 'whole');
-        if (part === null || whole === null) return fail('Enter a number in both fields.');
+        if (part === null || whole === null) return fail(m.required);
         const result = whatPercent(part, whole);
-        if (result === null) return fail('The whole cannot be zero. A percentage of zero is undefined.');
-        resultEl.textContent = `${formatNumber(part)} is ${formatNumber(result)}% of ${formatNumber(whole)}`;
+        if (result === null) return fail(m.wholeZero);
+        resultEl.textContent =
+          lang === 'zh'
+            ? `${formatNumber(part)} 占 ${formatNumber(whole)} 的 ${formatNumber(result)}%`
+            : `${formatNumber(part)} is ${formatNumber(result)}% of ${formatNumber(whole)}`;
         return;
       }
 
       if (kind === 'percent-change') {
         const from = readNumber(form, 'from');
         const to = readNumber(form, 'to');
-        if (from === null || to === null) return fail('Enter a number in both fields.');
+        if (from === null || to === null) return fail(m.required);
         const result = percentChange(from, to);
-        if (result === null) return fail('The starting value cannot be zero. Percentage change from zero is undefined.');
-        const direction = result > 0 ? 'increase' : result < 0 ? 'decrease' : 'no change';
-        resultEl.textContent = `From ${formatNumber(from)} to ${formatNumber(to)}: ${formatNumber(result)}% ${direction}`;
+        if (result === null) return fail(m.startZero);
+        if (lang === 'zh') {
+          const dir = result > 0 ? '增长' : result < 0 ? '下降' : '没有变化';
+          resultEl.textContent =
+            result === 0
+              ? `从 ${formatNumber(from)} 到 ${formatNumber(to)}：没有变化`
+              : `从 ${formatNumber(from)} 到 ${formatNumber(to)}：${dir} ${formatNumber(Math.abs(result))}%`;
+        } else {
+          const dir = result > 0 ? 'increase' : result < 0 ? 'decrease' : 'no change';
+          resultEl.textContent =
+            result === 0
+              ? `From ${formatNumber(from)} to ${formatNumber(to)}: no change`
+              : `From ${formatNumber(from)} to ${formatNumber(to)}: ${formatNumber(Math.abs(result))}% ${dir}`;
+        }
       }
     });
   });

@@ -1,3 +1,5 @@
+import { percentFaqZh, percentPageContentZh } from './percent-content-zh';
+
 /**
  * Editorial content for the controlled percentage-calculator template.
  * All strings are original; numeric examples are verified by src/lib/percentage.test.ts
@@ -306,3 +308,15 @@ export const percentFaq: Array<{ question: string; answer: string }> = [
       'The calculation runs in your browser with JavaScript. Your inputs are not transmitted to us and the site does not use analytics or advertising scripts. The page loads no third-party resources.',
   },
 ];
+
+
+/** Both locales bundled by the generator (English at root, Chinese under /zh). */
+export const pageContentByLocale: Record<string, Record<string, PageContent>> = {
+  en: percentPageContent,
+  'zh-CN': percentPageContentZh,
+};
+
+export const faqByLocale: Record<string, Array<{ question: string; answer: string }>> = {
+  en: percentFaq,
+  'zh-CN': percentFaqZh,
+};
