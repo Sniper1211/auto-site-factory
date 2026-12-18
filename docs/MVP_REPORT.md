@@ -118,3 +118,5 @@ SEO Playbook 线上体检 37 PASS / 3 WARN / **0 FAIL**，94/100（见 `docs/SEO
   无外部脚本、无 Cookie、无广告、无表单收集；隐私页披露 Vercel 托管日志。
 - Secret 不进入 repo；.env.local 未提交；Vercel 生产 env 通过 CLI 加密存储（Secret 类型）。
 - RLS/默认拒绝已测试；Admin API 未授权 401 已实测。
+
+> CI e2e 演练 PR：用于验证 pull_request 触发的 e2e job（integration + Playwright）。
