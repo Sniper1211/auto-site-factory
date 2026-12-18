@@ -6,19 +6,21 @@ Preview E2E → 发布门禁 → GitHub PR → Vercel → 记录可追溯的部�
 
 > 当前交付：**MVP（M0–M5 闭环）**。详细交付证据、已知缺口见 [docs/MVP_REPORT.md](docs/MVP_REPORT.md)。
 > SEO 复核卡见 [docs/SEO_AUDIT.md](docs/SEO_AUDIT.md)。
+> **双语默认（2026-12-18 第二轮）**：每个生成的站点都是**英文为主**（根路径）+ **自带简体中文版**（`/zh`，9 个中文页）。
+> 含语言切换、`hreflang` / `x-default`、双语 sitemap 与本地化的计算器 UI、FAQ、JSON-LD。
 
 ## 当前可验证的结果
 
 | 项 | 结果 |
 |---|---|
-| 端到端 demo（离线、确定性 mock LLM + 合成样例关键词） | `docs/demo-run.json`，最终 `release_ready`，发布门禁 `allowed:true` |
+| 端到端 demo（离线、确定性 mock LLM + 合成样例关键词） | `docs/demo-run.json`，SiteSpec 18 页（9 EN + 9 ZH），最终 `release_ready`，发布门禁 `allowed:true` |
 | 审计 | 最新 SEO / GEO / compliance 均 `decision=pass`、`score=100` |
-| 站点单测 | site-kit 计算逻辑 `19 passed`；根目录 unit `137 passed` |
+| 站点单测 | site-kit 计算逻辑 `19 passed`；根目录 unit `138 passed` |
 | 集成测试 | `22 passed`（queue lease、状态机、RLS、全链路 pipeline） |
-| 站点 E2E | Playwright 桌面+移动 `18 passed`（含 404、canonical、TDK、FAQ JSON-LD） |
+| 站点 E2E | Playwright 桌面+移动 `24 passed`（12 用例，含中文语言切换、zh 计算器、hreflang、404、TDK、FAQ JSON-LD） |
 | 已上线 Demo 站点 | <https://percentage-calculator-three-steel.vercel.app> |
 | 已上线 Admin 控制台 | <https://auto-site-factory-admin.vercel.app>（Neon Postgres；浏览器实测登录 → 总览 200；Vercel 机器人校验对 curl 返回 403，真实浏览器可通过） |
-| 线上 SEO 体检 | `37 PASS / 3 WARN / 0 FAIL`，评分 94/100（见 SEO 复核卡） |
+| SEO 体检（双语版） | 本地同构建 Playbook：`33 PASS / 7 WARN / 0 FAIL`，86/100；生产浏览器逐页复验 18 URL（9 EN + 9 ZH）均 200、canonical/语言正确（见 SEO 复核卡） |
 | CI | GitHub Actions `validate`（lint/typecheck/unit/build）；PR 触发 `e2e` |
 
 > 注意：demo 的关键词指标来自 `tests/fixtures/keywords.csv` 的 **sample-fixture 合成数据**；
@@ -53,7 +55,7 @@ npm run worker:dev            # 另开终端：独立 Worker（轮询 jobs）
 | 命令 | 作用 |
 |---|---|
 | `npm run lint` / `npm run typecheck` | ESLint / 全 workspace tsc（含 `astro check`、next typegen） |
-| `npm run test:unit` | 137 个单元测试（Vitest） |
+| `npm run test:unit` | 138 个单元测试（Vitest） |
 | `npm run test:integration` | 22 个集成测试（PGlite / 真 SQL / 全链路） |
 | `npm run test:e2e` | 站点 Playwright（desktop + mobile） |
 | `npm run build` | Admin Next build + 站点 Astro build |
@@ -91,6 +93,7 @@ auto-site-factory/
   `deployed` 必须有成功 production deployment（commit SHA + URL）。
 - **队列**（PRD §10）：PostgreSQL `FOR UPDATE SKIP LOCKED` + 90s lease + 20s heartbeat；
   lease 到期自动回收，超过 `max_attempts` 进 `failed`；每项目同类任务最多 1 个 active（部分唯一索引）。
+- **双语站点**：SiteSpec 中每个英文页都有对应 `/zh...` 中文页（9+9=18 页）；中文为首版人工撰写，`lang="zh-CN"`、hreflang 互链 x-default、语言切换、本地化 Calculator UI/FAQ/JSON-LD 与双语 sitemap。
 - **结构化 Agent**（PRD §7）：系统提示词强制拼接安全前缀；输出必须 Zod 校验（失败重试最多 2 次）；
   每次尝试写 `agent_runs`（provider/model/prompt 版本/input hash/token/成本/耗时/校验结果）。
 - **机会评分**（PRD §5）：权重 20/20/25/20/10/5；缺核心数据 → `insufficient_data`；
