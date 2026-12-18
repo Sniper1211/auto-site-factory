@@ -26,7 +26,7 @@ describe('percentage-calculator blueprint', () => {
 
   it('contains the required page set', () => {
     const slugs = spec.pages.map((p) => p.slug);
-    for (const required of ['/', '/percentage-calculator/', '/about/', '/contact/', '/privacy/', '/terms/']) {
+    for (const required of ['/', '/percentage-calculator', '/about', '/contact', '/privacy', '/terms']) {
       expect(slugs).toContain(required);
     }
     expect(slugs.length).toBeGreaterThanOrEqual(8);

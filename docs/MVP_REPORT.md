@@ -1,0 +1,119 @@
+# Auto Site Factory — MVP 交付报告
+
+基准：`Auto_Site_Factory_Technical_PRD.md` v1.0.0（2026-12-18）。交付范围：M0–M5 闭环。
+生成时间：2026-12-18（Asia/Shanghai）。
+
+## 1. 一句话结果
+
+关键词 CSV → 机会评分 75.60 → shortlist → 转项目 → SiteSpec（9 页）→ 生成受控 Astro 站点 →
+19 个计算器单测 + Astro build → SEO/GEO/compliance 审计均 100 分 → Preview HTTP 冒烟 +
+Playwright desktop/mobile 18 用例 → `release_ready` → 发布门禁 `allowed:true`。
+站点已真实部署到 Vercel：<https://percentage-calculator-three-steel.vercel.app>；
+SEO Playbook 线上体检 37 PASS / 3 WARN / **0 FAIL**，94/100（见 `docs/SEO_AUDIT.md`）。
+
+## 2. 里程碑完成情况
+
+| 里程碑 | 状态 | 证据 |
+|---|---|---|
+| M0 工程底座 | ✅ | monorepo（npm workspaces，TS strict，ESLint，Vitest，CI）；`npm ci` / lint / typecheck / build / tests 全绿；Node 26.15.1（`.nvmrc` 26） |
+| M1 数据库与控制台 | ✅ | 15 张业务表 + `schema_migrations`；Drizzle schema；SQL migration 0001/0002 + down；RLS/GRANT 测试 5 项；Next.js Admin（总览/机会/项目/内容/SEO/自动化）9 个路由、登录、API 全端点 |
+| M2 任务队列与 Agent Runtime | ✅ | `FOR UPDATE SKIP LOCKED` claim；90s lease、20s heartbeat、reclaim、retry/backoff、cancel/retry；`agent_runs` 逐次留痕；Zod 结构化校验 + 最多 2 次重试；prompt registry（8 个 v1.0.0 + sha256）；mock / OpenAI-compatible provider |
+| M3 机会研究与项目架构 | ✅ | CSV 导入（去重、严格数值、provider/metrics_as_of）；mock rubric 评分子分加权；缺数据 insufficient_data；risk flag；Site Architect → SiteSpec；demo 6 词 → shortlist×4 / hold×1 / insufficient_data×1 |
+| M4 自动建站 | ✅ | 受控 `percentage-calculator` kit：9 页（home/tool/2 guides/about/contact/privacy/terms/changelog）+ 404 + sitemap/robots/llms.txt；三模式真实计算器；19 单测；桌面+移动 E2E；生成器只写 sites/<slug> |
+| M5 审核与发布 | ✅（部分） | SEO/GEO/compliance 三审计真实运行；blocker 阻断 + 重审路径；release gate 纯函数 + DB 评估；build→audit→preview→E2E→ready 闭环；GitHub PR adapter；rollback handler；pause/resume；审计/部署/事件可追溯。**未做**：Vercel Git Integration 预览自动化和真实生产回滚演练（见 §5） |
+| M6 运营监控 | ⏳ 未开始 | 仅有 `metrics` 表、`health_check` job 骨架、`GET /health` |
+| M7 多站点规模化 | ⏳ 未开始 | 全部设计预留 workspace_id；无自动 DNS/Vercel project 创建/计费 |
+
+## 3. 实际验收数据
+
+### 3.1 Demo（`npm run demo`）
+
+- `docs/demo-run.json`：`project.status = release_ready`，`gate.allowed = true`，
+  `gate.blockers = []`；`audits.{seo,geo,compliance}.decision = pass`、`score = 100.00`。
+- 6 个样例词的 decision：75.60 shortlist / 74.60 shortlist / 72.45 shortlist / 70.40 shortlist /
+  70.15 hold（mortgage → needs_review 风险标志）/ 27.70 insufficient_data（unit converter 缺指标）。
+- Jobs：score×6 → architect → build → preview，全部 `succeeded`；无 failed。
+- Agent runs：6× opportunity-scoring（provider=mock）+ 1× site-architect（provider=internal-blueprint）；
+  全部 `output_valid=true`。
+- 估算 LLM 成本：$0（mock provider，非真实调用）。
+
+### 3.2 测试
+
+| 套件 | 结果 |
+|---|---|
+| `npm run test:unit` | 10 files / **137 passed**：
+  opportunity 权重/门槛/硬拒绝、状态机、shared（脱敏/SSRF/URL/时间）、CSV、audit gate/robots、
+  contracts + prompt registry、providers（mock + HTTP retry）、site-kit、site calc 19 tests |
+| `npm run test:integration` | 4 files / **22 passed**：队列 lease/heartbeat/reclaim/attempts/backoff/idempotency/
+  active-singleton；状态机 DB 不变式；RLS 15 表 + GRANT + SET ROLE 拒绝 + workspace 隔离；
+  全链路 pipeline (CSV→release_ready) + compliance block gate 翻红 |
+| `npm run test:e2e`（站点） | Playwright 桌面 + Pixel 7：**18 passed**，覆盖三计算器、
+  边界错误（除 0）、空值校验、404+noindex、footer 链接、canonical/TDK/FAQ JSON-LD |
+| `npm run lint` / `typecheck` | 通过（ESLint 0 problems；tsc 含 admin 与 `astro check` 0 errors） |
+| `npm run build` | Next 16 build 成功（所有动态路由 ƒ）；Astro build 10 pages 成功 |
+| GitHub Actions CI | validate（lint/typecheck/unit/build）成功；PR 时 e2e job（integration + site E2E） |
+
+### 3.3 线上 SEO 体检（Playbook `seo_audit.py`）
+
+- https://percentage-calculator-three-steel.vercel.app ：**37 PASS / 3 WARN / 0 FAIL，94/100**。
+- 0 FAIL；3 WARN = `url-www→apex`（无 www 域）、`url-结尾斜杠(真实页)`（`/about/` 同样 200）、
+  `thin`（5 个非需求页 <300 词）。
+- 需求页词数：home 523、tool 724、guide 519、guide 531；sitemap 9 URL；canonical 全自指；
+  404 真 404 + noindex；JSON-LD 合法；8-gram 相似度通过；线上 TDK 与页面清单 CSV 一致。
+- 详见 `docs/SEO_AUDIT.md`（固定格式复核卡）。
+
+## 4. PRD §19.1 Definition of Done 对照
+
+| # | 条目 | 状态 | 备注 |
+|---|---|---|---|
+| 1 | Monorepo 干净环境安装启动 | ✅ | npm ci / scripts；Node 26；CI |
+| 2 | migration 可重复 + 回滚说明 | ✅ | checksum 表 + down.sql + OPERATIONS |
+| 3 | 所有业务表 RLS + 权限测试 | ✅ | 15 表 + 5 tests（PGlite 真 SQL） |
+| 4 | 管理员登录；未授权 401/403 | ✅ | localStorage-free signed HttpOnly cookie；smoke 实测 401 |
+| 5 | CSV 导入、重复去重 | ✅ | demo 6 导入 / 0 skip；单测覆盖 |
+| 6 | 评分权重、缺数据、风险 | ✅ | 137 单测中 opportunity/score 15 项 |
+| 7 | 70+ 且完整才可转项目 | ✅ | schema superRefine + convert 服务端复核 |
+| 8 | 生成有效 SiteSpec | ✅ | Zod parse；9 pages；claims/evidences |
+| 9 | Astro 模板：首页 + 真实工具 | ✅ | 三模式计算器上线 |
+| 10 | 工具单测 + 移动 E2E | ✅ | 19 unit / 18 E2E |
+| 11 | 内容可记录事实主张与来源 | ✅ | claims + evidences 表同步；页面 evidenceIds |
+| 12 | 三种审计结构化报告 | ✅ | audits.report JSONB + decision/score/ruleset |
+| 13 | high/critical blocker 阻止 release | ✅ | gate 单测 + pipeline 篡改 audit 后 gate 翻红 |
+| 14 | Builder 不能改 CI/部署/secrets | ✅ | 受控模板生成器，无 LLM 生成代码/命令；仅写 sites/<slug> |
+| 15 | PR 自动 CI；Preview 可访问 | ⚠️ 部分 | CI 已跑（push + PR workflow）；GitHub PR adapter 已实现；**未**在真实 PR 上完成 Preview 流程 |
+| 16 | 合并 main 触发生产部署 | ⚠️ 未验证 | 未连接 Vercel Git Integration；站点已用 CLI 真部署 |
+| 17 | 部署记录 commit SHA + provider ID | ⚠️ 部分 | local-static preview 记录有 commitSha（git HEAD / content hash）；Vercel CLI 部署未写入 deployments 表（无 provider id） |
+| 18 | robots/sitemap/canonical 按策略并被检查 | ✅ | 按 robots_policy 生成；SEO 审计 100 分 |
+| 19 | 可暂停、失败可重试、生产可回滚 | ⚠️ 部分 | pause/resume/retry 单测+API；rollback handler/pipeline 设计完成但**未做真实生产回滚演练** |
+| 20 | Job/AgentRun/Audit/Deployment 可追溯 | ✅ | 每张表都有 project/job 关联；admin 自动化页 |
+| 21 | 部署/备份/密钥轮换/排障文档 | ✅ | DEPLOYMENT / SECURITY / OPERATIONS |
+
+## 5. 已知缺口与下一步
+
+1. **真实 LLM**：无 key，仅 mock 与 HTTP adapter 单测；未验证真实模型输出质量与成本。配置
+   `LLM_PROVIDER/LLM_API_KEY/LLM_DEFAULT_MODEL` 后，keyword-research / opportunity-scoring / site-architect
+   会走真实 prompt；仍需一次人工检查运行。
+2. **付费关键词数据**：`HttpKeywordProvider` 为通用契约，未与特定供应商联调；没有 API key。
+3. **Vercel Git Integration**：需要在 Vercel Dashboard 把 `percentage-calculator` 与 GitHub 仓库连接，
+   Root Directory=`sites/percentage-calculator`、Production Branch=`main`；之后 `release` PR → Preview。
+   当前站点通过 CLI 手动部署；每次重新生成会清掉 `.vercel` 链接目录（gitignore），需重 link。
+4. **Admin 线上部署**：Neon 数据库、env 与 admin project 已建；若构建部署仍失败，查看
+   `vercel inspect <url> --logs`（曾修复 Tailwind deps 与 rootDirectory 两项）。本地 Admin 已通过真实
+   HTTP 冒烟（health 200、login 200、401、dashboard、API）。
+5. **Cloudflare DNS 自动写记录**、**M6 指标连接器**、**M7 多站点自动项目** 未实现。
+6. 每站独立的 Vercel 项目自动化创建未实现；当前一个 demo 站。
+7. Worker 容器化就绪度：仅 Node 进程启动；无 Dockerfile/健康探针（可补）。
+8. 依赖漏洞扫描（npm audit / Dependabot）与安全 SAST 未接；PR 审查由人。
+9. 内容编辑 UI / page_versions 版本 API 未接（表已建）。
+10. Admin rate limiter 为进程内；没有公网 WAF 策略。
+11. `metrics` 仅有 schema，GSC/Bing/AI 抽样监测未实现。
+12. 网站 E2E 依赖 `npx playwright install chromium`，CI 已装；本地需手动一次。
+
+## 6. 安全与合规声明
+
+- 审计是工程控制，不是法律意见；不承诺搜索排名、收录或 AI 引用。
+- 关键词测试数据是合成 fixture（provider=sample-fixture），不能用于市场决策。
+- 产生的站点所有关键主张带 evidence（Math is Fun / Wikipedia，2026-12-18 访问并 curl 200 验证）；
+  无外部脚本、无 Cookie、无广告、无表单收集；隐私页披露 Vercel 托管日志。
+- Secret 不进入 repo；.env.local 未提交；Vercel 生产 env 通过 CLI 加密存储（Secret 类型）。
+- RLS/默认拒绝已测试；Admin API 未授权 401 已实测。

@@ -16,11 +16,11 @@ export const percentPageContent: Record<string, PageContent> = {
     body: `
 <section>
   <h2>Three percentage questions, one page</h2>
-  <p>Most percentage problems are one of three questions. Our <a href="/percentage-calculator/">percentage calculator</a> gives each question its own form so you never have to work out which box takes which number.</p>
+  <p>Most percentage problems are one of three questions. Our <a href="/percentage-calculator">percentage calculator</a> gives each question its own form so you never have to work out which box takes which number.</p>
   <ul class="card-list">
-    <li><a href="/percentage-calculator/#percent-of">What is X% of Y?</a><span>Turn a percent into an amount. For example, 15% of 200 is 30.</span></li>
-    <li><a href="/percentage-calculator/#what-percent">X is what percent of Y?</a><span>Express a part against a whole. For example, 30 out of 200 is 15%.</span></li>
-    <li><a href="/percentage-calculator/#percent-change">From one value to another</a><span>Measure an increase or decrease. From 200 to 250 is a 25% rise.</span></li>
+    <li><a href="/percentage-calculator#percent-of">What is X% of Y?</a><span>Turn a percent into an amount. For example, 15% of 200 is 30.</span></li>
+    <li><a href="/percentage-calculator#what-percent">X is what percent of Y?</a><span>Express a part against a whole. For example, 30 out of 200 is 15%.</span></li>
+    <li><a href="/percentage-calculator#percent-change">From one value to another</a><span>Measure an increase or decrease. From 200 to 250 is a 25% rise.</span></li>
   </ul>
 </section>
 
@@ -46,16 +46,16 @@ export const percentPageContent: Record<string, PageContent> = {
 <section>
   <h2>Accuracy, limits, and what the answer means</h2>
   <p>A percentage is a ratio with a denominator of 100. That definition matters because it tells you which value is the base. "20% off" uses the original price as the base, while "sales rose 20%" could use either last month or this month depending on the wording. When a result looks surprising, write down the two values and confirm you chose the right base before acting on it.</p>
-  <p>This site does not provide financial, medical, or legal advice. It performs arithmetic and explains it. For decisions with real consequences, use the calculator as a check and consult a qualified professional about the assumptions behind the numbers. Read the <a href="/terms/">terms of use</a> for the full scope.</p>
+  <p>This site does not provide financial, medical, or legal advice. It performs arithmetic and explains it. For decisions with real consequences, use the calculator as a check and consult a qualified professional about the assumptions behind the numbers. Read the <a href="/terms">terms of use</a> for the full scope.</p>
 </section>
 
 <section>
   <h2>Start with the question you have</h2>
-  <p>If you already know the numbers, open the <a href="/percentage-calculator/">calculator</a>. If you are learning the topic, the guide <a href="/guides/what-is-a-percentage/">What is a percentage?</a> explains the vocabulary, and <a href="/guides/percentage-change/">Percentage change</a> walks through increases, decreases, and the difference between percent and percentage point.</p>
+  <p>If you already know the numbers, open the <a href="/percentage-calculator">calculator</a>. If you are learning the topic, the guide <a href="/guides/what-is-a-percentage">What is a percentage?</a> explains the vocabulary, and <a href="/guides/percentage-change">Percentage change</a> walks through increases, decreases, and the difference between percent and percentage point.</p>
 </section>`,
   },
 
-  '/percentage-calculator/': {
+  '/percentage-calculator': {
     intro:
       '<p class="lede">Pick the question that matches your problem, enter two numbers, and press Calculate. The answer and the formula update instantly, and nothing leaves your browser.</p>',
     body: `
@@ -91,12 +91,12 @@ export const percentPageContent: Record<string, PageContent> = {
 
 <section>
   <h2>How to read a result without being misled</h2>
-  <p>Percentages compare to a chosen base. A change from 50 to 75 is a 50% increase, while reversing it from 75 to 50 is a 33.33% decrease — the same two numbers, different bases. When two percentages are compared, check that both use the same denominator. A difference between "5%" and "7%" is two percentage points, but relative to 5% it is a 40% increase. The guide on <a href="/guides/percentage-change/">percentage change</a> covers this distinction with more examples.</p>
+  <p>Percentages compare to a chosen base. A change from 50 to 75 is a 50% increase, while reversing it from 75 to 50 is a 33.33% decrease — the same two numbers, different bases. When two percentages are compared, check that both use the same denominator. A difference between "5%" and "7%" is two percentage points, but relative to 5% it is a 40% increase. The guide on <a href="/guides/percentage-change">percentage change</a> covers this distinction with more examples.</p>
   <p>Once you have an answer, sanity-check the direction: a discount should lower the price, and a tax should raise it. If the number looks too far from your estimate, re-read the labels in the form; "percentage" and "value" are easy to swap.</p>
 </section>`,
   },
 
-  '/guides/percentage-change/': {
+  '/guides/percentage-change': {
     intro:
       '<p class="lede">Percentage change tells you how far a value moved relative to where it started. The formula is short, but the choice of base and the difference from percentage points trip people up.</p>',
     body: `
@@ -110,7 +110,7 @@ export const percentPageContent: Record<string, PageContent> = {
   <h2>Step by step with the calculator</h2>
   <ol>
     <li>Write down the old value and the new value, in that order.</li>
-    <li>Open the <a href="/percentage-calculator/#percent-change">percentage change calculator</a>.</li>
+    <li>Open the <a href="/percentage-calculator#percent-change">percentage change calculator</a>.</li>
     <li>Enter the old value in the "Starting value" field and the new value in the "Ending value" field.</li>
     <li>Read the result and compare it with the estimate you made first.</li>
   </ol>
@@ -135,11 +135,11 @@ export const percentPageContent: Record<string, PageContent> = {
 <section>
   <h2>Where to use it</h2>
   <p>Percentage change is useful for price movements, traffic or sales comparisons, weight and fitness tracking, and checking whether a discount was applied correctly. It is not a measure of statistical significance or of cause and effect; a change in a percentage over time can have many explanations. Treat the calculation as a description of two numbers, not proof of why they differ.</p>
-  <p>The definition and formula are consistent with the references listed on the <a href="/about/">about page</a>. For the underlying vocabulary see <a href="/guides/what-is-a-percentage/">What is a percentage?</a>.</p>
+  <p>The definition and formula are consistent with the references listed on the <a href="/about">about page</a>. For the underlying vocabulary see <a href="/guides/what-is-a-percentage">What is a percentage?</a>.</p>
 </section>`,
   },
 
-  '/guides/what-is-a-percentage/': {
+  '/guides/what-is-a-percentage': {
     intro:
       '<p class="lede">A percentage is a way to write a part of a hundred. The word itself means "per hundred", which is why 15% and 15/100 and 0.15 all describe the same quantity.</p>',
     body: `
@@ -168,7 +168,7 @@ export const percentPageContent: Record<string, PageContent> = {
   <h2>The three everyday questions</h2>
   <p><strong>Finding a percentage of an amount.</strong> 20% of 90 is (20 ÷ 100) × 90 = 18. In a shop, this is the saving on a 90 item with 20% off.</p>
   <p><strong>Finding what percent one number is of another.</strong> If 18 of 90 students walk to school, then 18 ÷ 90 = 0.2, or 20%. The part always goes on top and the whole on the bottom.</p>
-  <p><strong>Finding the change between two numbers.</strong> From 90 to 72 the change is (72 − 90) ÷ 90 = −0.2, a 20% decrease. The <a href="/percentage-calculator/">percentage calculator</a> handles all three questions and shows the formula it used.</p>
+  <p><strong>Finding the change between two numbers.</strong> From 90 to 72 the change is (72 − 90) ÷ 90 = −0.2, a 20% decrease. The <a href="/percentage-calculator">percentage calculator</a> handles all three questions and shows the formula it used.</p>
 </section>
 
 <section>
@@ -180,25 +180,25 @@ export const percentPageContent: Record<string, PageContent> = {
 
 <section>
   <h2>Percent, percent, and percentage points</h2>
-  <p>Percent is the unit; percentage points describe the gap between two percentages. Moving from 10% to 12% is a rise of 2 percentage points and a 20% relative increase. Keeping these words separate makes news stories and reports much easier to check. The <a href="/guides/percentage-change/">percentage change guide</a> covers this with worked numbers.</p>
+  <p>Percent is the unit; percentage points describe the gap between two percentages. Moving from 10% to 12% is a rise of 2 percentage points and a 20% relative increase. Keeping these words separate makes news stories and reports much easier to check. The <a href="/guides/percentage-change">percentage change guide</a> covers this with worked numbers.</p>
 </section>`,
   },
 
-  '/about/': {
+  '/about': {
     intro:
       '<p class="lede">Percent Calc is a small, independent tool site maintained as the first end-to-end demonstration of the Auto Site Factory pipeline.</p>',
     body: `
 <section>
   <h2>Who runs this site</h2>
-  <p>The site is operated by {{OPERATOR_NAME}}. It has no team page, no invented author biographies, and no claimed certifications. Contact is handled through a single public issue tracker, linked on the <a href="/contact/">contact page</a>.</p>
+  <p>The site is operated by {{OPERATOR_NAME}}. It has no team page, no invented author biographies, and no claimed certifications. Contact is handled through a single public issue tracker, linked on the <a href="/contact">contact page</a>.</p>
 </section>
 <section>
   <h2>Why the site exists</h2>
-  <p>The goal is narrow: give a correct answer to a percentage question, show the formula, and make the page usable with a keyboard or a screen reader. We do not use advertising, analytics, or affiliate links, and there is no account to create. You can read the full data inventory on the <a href="/privacy/">privacy page</a>.</p>
+  <p>The goal is narrow: give a correct answer to a percentage question, show the formula, and make the page usable with a keyboard or a screen reader. We do not use advertising, analytics, or affiliate links, and there is no account to create. You can read the full data inventory on the <a href="/privacy">privacy page</a>.</p>
 </section>
 <section>
   <h2>How the answers are checked</h2>
-  <p>The calculator's arithmetic lives in a small, independent module with unit tests covering zero, negative numbers, rounding, and the three formulas. The same tested module runs in the page itself. Content is reviewed by hand, dates are shown with the pages, and corrections are recorded in the <a href="/changelog/">changelog</a>. The site was last reviewed on <time datetime="{{REVIEWED_AT}}">{{REVIEWED_AT}}</time>.</p>
+  <p>The calculator's arithmetic lives in a small, independent module with unit tests covering zero, negative numbers, rounding, and the three formulas. The same tested module runs in the page itself. Content is reviewed by hand, dates are shown with the pages, and corrections are recorded in the <a href="/changelog">changelog</a>. The site was last reviewed on <time datetime="{{REVIEWED_AT}}">{{REVIEWED_AT}}</time>.</p>
 </section>
 <section>
   <h2>Editorial policy</h2>
@@ -206,7 +206,7 @@ export const percentPageContent: Record<string, PageContent> = {
 </section>`,
   },
 
-  '/contact/': {
+  '/contact': {
     intro:
       '<p class="lede">There is no contact form on this site, so there is no inbox to collect. The public issue tracker is the fastest way to report a calculation problem or a wording mistake.</p>',
     body: `
@@ -216,15 +216,15 @@ export const percentPageContent: Record<string, PageContent> = {
 </section>
 <section>
   <h2>What to expect</h2>
-  <p>Reports are read in the order they arrive and corrections are logged in the <a href="/changelog/">changelog</a>. We cannot give individual financial, medical, or legal advice, and we do not offer private support by email.</p>
+  <p>Reports are read in the order they arrive and corrections are logged in the <a href="/changelog">changelog</a>. We cannot give individual financial, medical, or legal advice, and we do not offer private support by email.</p>
 </section>
 <section>
   <h2>Privacy questions</h2>
-  <p>The issue tracker is hosted by GitHub, so anything you post there is visible to others and is covered by GitHub's own privacy statement. Do not post personal details. For what this site itself processes, see the <a href="/privacy/">privacy policy</a>.</p>
+  <p>The issue tracker is hosted by GitHub, so anything you post there is visible to others and is covered by GitHub's own privacy statement. Do not post personal details. For what this site itself processes, see the <a href="/privacy">privacy policy</a>.</p>
 </section>`,
   },
 
-  '/privacy/': {
+  '/privacy': {
     intro:
       '<p class="lede">Percent Calc is built so that there is very little to disclose. This page describes exactly what is and is not processed when you use the site.</p>',
     body: `
@@ -242,11 +242,11 @@ export const percentPageContent: Record<string, PageContent> = {
 </section>
 <section>
   <h2>Changes</h2>
-  <p>If the site starts using any new data source or third-party service, this page will be updated before the change goes live and the change will be recorded in the <a href="/changelog/">changelog</a>. Last reviewed: <time datetime="{{REVIEWED_AT}}">{{REVIEWED_AT}}</time>.</p>
+  <p>If the site starts using any new data source or third-party service, this page will be updated before the change goes live and the change will be recorded in the <a href="/changelog">changelog</a>. Last reviewed: <time datetime="{{REVIEWED_AT}}">{{REVIEWED_AT}}</time>.</p>
 </section>`,
   },
 
-  '/terms/': {
+  '/terms': {
     intro:
       '<p class="lede">These terms explain what you can expect from Percent Calc and what we ask of you. They are written to be read, not hidden.</p>',
     body: `
@@ -256,7 +256,7 @@ export const percentPageContent: Record<string, PageContent> = {
 </section>
 <section>
   <h2>No warranty</h2>
-  <p>The site is provided "as is" and "as available". We work to keep the formulas and examples correct and record corrections in the <a href="/changelog/">changelog</a>, but we do not promise that the site will always be available or that every page is free of errors. To the fullest extent permitted by law, we are not liable for losses arising from use of the site.</p>
+  <p>The site is provided "as is" and "as available". We work to keep the formulas and examples correct and record corrections in the <a href="/changelog">changelog</a>, but we do not promise that the site will always be available or that every page is free of errors. To the fullest extent permitted by law, we are not liable for losses arising from use of the site.</p>
 </section>
 <section>
   <h2>Acceptable use</h2>
@@ -264,19 +264,19 @@ export const percentPageContent: Record<string, PageContent> = {
 </section>
 <section>
   <h2>Content and changes</h2>
-  <p>Unless stated otherwise, the text and design on this site are provided for you to read and use. The definitions quote only short factual points from the sources named on the <a href="/about/">about page</a>; no article text is reproduced. We may change, suspend, or discontinue parts of the site, and will date material changes in the <a href="/changelog/">changelog</a>. Continued use after a change means you accept the updated terms.</p>
+  <p>Unless stated otherwise, the text and design on this site are provided for you to read and use. The definitions quote only short factual points from the sources named on the <a href="/about">about page</a>; no article text is reproduced. We may change, suspend, or discontinue parts of the site, and will date material changes in the <a href="/changelog">changelog</a>. Continued use after a change means you accept the updated terms.</p>
 </section>`,
   },
 
-  '/changelog/': {
+  '/changelog': {
     intro:
       '<p class="lede">A dated record of changes to the Percent Calc calculator and its pages.</p>',
     body: `
 <section>
   <h2>2026-12-18 — Initial release</h2>
   <ul>
-    <li>Published the three-mode <a href="/percentage-calculator/">percentage calculator</a> with unit tests for zero, negative, and rounding cases.</li>
-    <li>Published <a href="/guides/what-is-a-percentage/">What is a percentage?</a> and <a href="/guides/percentage-change/">Percentage change</a>.</li>
+    <li>Published the three-mode <a href="/percentage-calculator">percentage calculator</a> with unit tests for zero, negative, and rounding cases.</li>
+    <li>Published <a href="/guides/what-is-a-percentage">What is a percentage?</a> and <a href="/guides/percentage-change">Percentage change</a>.</li>
     <li>Added about, contact, privacy, terms, sitemap, robots.txt, and llms.txt pages.</li>
     <li>Reviewed every page for a single H1, a self-referencing canonical URL, and keyboard access.</li>
   </ul>

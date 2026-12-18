@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T05:08:30.191Z",
-  "generatedAtTaipei": "2026-12-18 13:08",
+  "generatedAt": "2026-12-18T05:20:49.802Z",
+  "generatedAtTaipei": "2026-12-18 13:20",
   "environment": {
     "database": "pglite (file)",
     "llmProvider": "mock",
@@ -8,7 +8,7 @@
     "note": "Demo uses deterministic mock provider and synthetic sample-fixture keyword metrics."
   },
   "workspace": {
-    "id": "531f006c-7d5f-418d-b82c-bbb893136167",
+    "id": "9d054d5f-0d57-4332-83f9-cd2449870fe2",
     "slug": "default"
   },
   "imported": {
@@ -17,32 +17,42 @@
   },
   "opportunities": [
     {
-      "id": "9d743455-0112-4448-a5af-8ebac63e4487",
-      "keywordId": "0ea2a19d-4c6f-4a70-8543-baae48a770bb",
+      "id": "2f6d3cad-fbcb-489a-8bcd-375221b5991d",
+      "keywordId": "83be3177-d871-480a-aa96-1040d4442898",
       "decision": "shortlist",
       "score": "74.60",
       "missingData": [],
       "riskFlags": []
     },
     {
-      "id": "cc044208-6a87-43da-ab87-aaaf0f33fe37",
-      "keywordId": "37a6805f-8058-458a-868e-842c5b960a56",
+      "id": "48b7d99d-7465-4cd4-9077-09aee9fddd54",
+      "keywordId": "172a3585-3aeb-4b08-ac45-f2182981cfca",
       "decision": "shortlist",
       "score": "70.40",
       "missingData": [],
       "riskFlags": []
     },
     {
-      "id": "f3699d17-c59d-49ae-bca3-84efa85f0af3",
-      "keywordId": "1df4c5dc-1632-48c1-a03d-dbe16d642cd8",
+      "id": "1fcdd99f-62ef-4721-85a8-4acae268736e",
+      "keywordId": "b56e8ee1-d52d-48d8-9bc5-fbbc363685cc",
       "decision": "shortlist",
       "score": "72.45",
       "missingData": [],
       "riskFlags": []
     },
     {
-      "id": "49b89eed-6af3-4075-8c37-994ecf20d7a2",
-      "keywordId": "6a42af2a-1d85-447c-85b3-2919c9d5a831",
+      "id": "339b766c-7a27-4bb2-8467-d0fe91591cda",
+      "keywordId": "3ecb1877-4026-4c8f-8fe2-db6f13ab4638",
+      "decision": "hold",
+      "score": "70.15",
+      "missingData": [],
+      "riskFlags": [
+        "needs_review:regulated_or_high_risk_category"
+      ]
+    },
+    {
+      "id": "04ea21b6-c7a9-4262-b4c9-624c4efc36c5",
+      "keywordId": "0f7aa7b4-d934-4326-8c86-f94be7412f6f",
       "decision": "insufficient_data",
       "score": "27.70",
       "missingData": [
@@ -53,18 +63,8 @@
       "riskFlags": []
     },
     {
-      "id": "4faa3a1a-5830-422a-b8f7-f2b918b11bc3",
-      "keywordId": "bbc8e793-ac03-47fe-a6aa-e2dd441bf8bf",
-      "decision": "hold",
-      "score": "70.15",
-      "missingData": [],
-      "riskFlags": [
-        "needs_review:regulated_or_high_risk_category"
-      ]
-    },
-    {
-      "id": "9af8f8d5-9092-42b5-94ec-d5bd32c2e995",
-      "keywordId": "50cd8693-2180-4bec-a21c-331b037b51cd",
+      "id": "7ff2367e-b77d-4817-9546-c441c42f7b7c",
+      "keywordId": "08e3d29e-36e7-4725-ad8f-9afb3c960fd9",
       "decision": "shortlist",
       "score": "75.60",
       "missingData": [],
@@ -72,58 +72,58 @@
     }
   ],
   "project": {
-    "id": "0f4cea5b-1831-433b-bd16-024030b7f984",
+    "id": "690c1446-7dc2-4e2c-a5da-2a1fdd31171a",
     "slug": "percentage-calculator",
     "name": "Percent Calc",
     "status": "release_ready",
     "siteType": "calculator",
     "framework": "astro",
     "riskProfile": "low",
-    "siteBaseUrl": "http://127.0.0.1:4321",
+    "siteBaseUrl": "https://percentage-calculator-three-steel.vercel.app",
     "build": {
       "build": {
-        "output": "13:08:25 [types] Generated 93ms\n13:08:25 [build] output: \"static\"\n13:08:25 [build] mode: \"static\"\n13:08:25 [build] directory: /Users/lxx/coding/auto-site-factory/sites/percentage-calculator/dist/\n13:08:25 [build] Collecting build info...\n13:08:25 [build] ✓ Completed in 106ms.\n13:08:25 [build] Building static entrypoints...\n13:08:25 [vite] ✓ built in 92ms\n13:08:25 [vite] ✓ built in 23ms\n13:08:25 [build] Rearranging server assets...\n\n generating static routes \n13:08:25   ├─ /404.html (+8ms) \n13:08:25   ├─ /llms.txt (+1ms) \n13:08:25   ├─ /percentage-calculator/index.html (+3ms) \n13:08:25   ├─ /robots.txt (+1ms) \n13:08:25   ├─ /sitemap.xml (+1ms) \n13:08:25   ├─ /index.html (+2ms) \n13:08:25   ├─ /guides/percentage-change/index.html (+2ms) \n13:08:25   ├─ /guides/what-is-a-percentage/index.html (+1ms) \n13:08:25   ├─ /about/index.html (+1ms) \n13:08:25   ├─ /contact/index.html (+1ms) \n13:08:25   ├─ /privacy/index.html (+1ms) \n13:08:25   ├─ /terms/index.html (+1ms) \n13:08:25   ├─ /changelog/index.html (+1ms) \n13:08:25 ✓ Completed in 34ms.\n\n13:08:25 [build] ✓ Completed in 182ms.\n13:08:25 [build] 10 page(s) built in 290ms\n13:08:25 [build] Complete!\n",
+        "output": "13:20:29 [types] Generated 84ms\n13:20:29 [build] output: \"static\"\n13:20:29 [build] mode: \"static\"\n13:20:29 [build] directory: /Users/lxx/coding/auto-site-factory/sites/percentage-calculator/dist/\n13:20:29 [build] Collecting build info...\n13:20:29 [build] ✓ Completed in 98ms.\n13:20:29 [build] Building static entrypoints...\n13:20:29 [vite] ✓ built in 82ms\n13:20:29 [vite] ✓ built in 15ms\n13:20:29 [build] Rearranging server assets...\n\n generating static routes \n13:20:29   ├─ /404.html (+8ms) \n13:20:29   ├─ /llms.txt (+1ms) \n13:20:29   ├─ /percentage-calculator/index.html (+3ms) \n13:20:29   ├─ /robots.txt (+1ms) \n13:20:29   ├─ /sitemap.xml (+1ms) \n13:20:29   ├─ /index.html (+2ms) \n13:20:29   ├─ /guides/percentage-change/index.html (+2ms) \n13:20:29   ├─ /guides/what-is-a-percentage/index.html (+1ms) \n13:20:29   ├─ /about/index.html (+1ms) \n13:20:29   ├─ /contact/index.html (+1ms) \n13:20:29   ├─ /privacy/index.html (+1ms) \n13:20:29   ├─ /terms/index.html (+1ms) \n13:20:29   ├─ /changelog/index.html (+1ms) \n13:20:29 ✓ Completed in 33ms.\n\n13:20:29 [build] ✓ Completed in 161ms.\n13:20:29 [build] 10 page(s) built in 261ms\n13:20:29 [build] Complete!\n",
         "success": true,
         "exit_code": 0,
-        "duration_ms": 983
+        "duration_ms": 827
       },
       "tests": {
-        "output": "\n RUN  v5.1.2 /Users/lxx/coding/auto-site-factory/sites/percentage-calculator\n\n ✓ src/lib/percentage.test.ts (19 tests) 22ms\n\n Test Files  1 passed (1)\n      Tests  19 passed (19)\n   Start at  13:08:24\n   Duration  134ms (tests 60%, import 22%, transform 10%, worker 8%)\n\n",
+        "output": "\n RUN  v5.1.2 /Users/lxx/coding/auto-site-factory/sites/percentage-calculator\n\n ✓ src/lib/percentage.test.ts (19 tests) 22ms\n\n Test Files  1 passed (1)\n      Tests  19 passed (19)\n   Start at  13:20:28\n   Duration  134ms (tests 60%, import 21%, transform 10%, worker 9%)\n\n",
         "success": true,
         "exit_code": 0,
-        "duration_ms": 523
+        "duration_ms": 530
       },
       "success": true,
-      "finished_at": "2026-12-18T05:08:25.279Z",
-      "content_hash": "856f40ad265c68e7e068087058bc77cadfe5e201061a3082a7edbc6b641b1c02",
+      "finished_at": "2026-12-18T05:20:29.996Z",
+      "content_hash": "de9921137e5c92489aedeae5dbda286501507f35715c77d31c890cfe95bf66e7",
       "build_version": "mvp-1"
     },
     "e2e": {
-      "detail": "e/calculator.spec.ts:56:3 › Percent Calc core journeys › empty inputs show a validation message\n[16/18] [mobile] › tests/e2e/calculator.spec.ts:64:3 › Percent Calc core journeys › unknown URLs return a real 404 with noindex\n[17/18] [mobile] › tests/e2e/calculator.spec.ts:72:3 › Percent Calc core journeys › footer reaches About, Contact, Privacy and Terms\n[18/18] [mobile] › tests/e2e/calculator.spec.ts:82:3 › Percent Calc core journeys › SEO essentials are server-rendered\n  18 passed (4.1s)\n\n(node:3855) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3878) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3879) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:3881) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "detail": "e/calculator.spec.ts:56:3 › Percent Calc core journeys › empty inputs show a validation message\n[16/18] [mobile] › tests/e2e/calculator.spec.ts:64:3 › Percent Calc core journeys › unknown URLs return a real 404 with noindex\n[17/18] [mobile] › tests/e2e/calculator.spec.ts:72:3 › Percent Calc core journeys › footer reaches About, Contact, Privacy and Terms\n[18/18] [mobile] › tests/e2e/calculator.spec.ts:82:3 › Percent Calc core journeys › SEO essentials are server-rendered\n  18 passed (3.4s)\n\n(node:9276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9277) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9279) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9278) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9313) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9314) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9315) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:9316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
       "passed": true,
       "pages_200": true,
-      "executed_at": "2026-12-18T05:08:30.140Z",
+      "executed_at": "2026-12-18T05:20:44.239Z",
       "not_found_ok": true,
       "smoke_passed": true
     }
   },
   "audits": {
     "seo": {
-      "id": "1a0042cf-aa97-464a-98b1-557575cb1dd6",
+      "id": "61236009-2a50-40a8-b6f2-80e086c02455",
       "decision": "pass",
       "score": "100.00",
       "blockers": [],
       "rulesetVersion": "2026-12-18.1"
     },
     "geo": {
-      "id": "130fbada-9325-4f8d-a45c-41b2e098a82e",
+      "id": "2befded2-79c2-4278-bbcf-e3c637636c04",
       "decision": "pass",
       "score": "100.00",
       "blockers": [],
       "rulesetVersion": "2026-12-18.1"
     },
     "compliance": {
-      "id": "20f3736e-a4da-44c2-88d4-5b83574b4feb",
+      "id": "0dc19f05-c9ef-4e7e-b782-1ac3cd4312d4",
       "decision": "pass",
       "score": "100.00",
       "blockers": [],
@@ -181,63 +181,63 @@
   },
   "jobs": [
     {
-      "id": "67469384-367c-4b4d-a1ec-8254077dc01a",
+      "id": "05b773f3-a944-457b-92c1-b45d0826e9fa",
       "type": "preview_project",
       "status": "succeeded",
       "attempts": 1,
       "errorCode": null
     },
     {
-      "id": "0deadd50-ffa1-4a56-a3f5-1050a84b3d8c",
+      "id": "f65b73a6-44bc-47ef-9cb3-9f927dca4e2b",
       "type": "build_project",
       "status": "succeeded",
       "attempts": 1,
       "errorCode": null
     },
     {
-      "id": "f360023c-1eab-40b8-bc60-b550680b8569",
+      "id": "2ad5b1d8-4183-4f2a-8575-299e2243312e",
       "type": "architect_project",
       "status": "succeeded",
       "attempts": 1,
       "errorCode": null
     },
     {
-      "id": "deb79361-49fb-4f26-97e3-90b855476300",
+      "id": "2bf3ab63-c9ea-4880-9cca-739d0d2f9a5d",
       "type": "score_opportunity",
       "status": "succeeded",
       "attempts": 1,
       "errorCode": null
     },
     {
-      "id": "2ed566d4-11d9-4df0-aa41-862ca3373acb",
+      "id": "631e804c-879f-4589-8eaf-b605325ce0aa",
       "type": "score_opportunity",
       "status": "succeeded",
       "attempts": 1,
       "errorCode": null
     },
     {
-      "id": "32cb7c3c-c7c1-49ba-9d47-e8c713aff1cb",
+      "id": "7a4cf5cc-9cc8-41a4-82d4-5fa4c6ff7aac",
       "type": "score_opportunity",
       "status": "succeeded",
       "attempts": 1,
       "errorCode": null
     },
     {
-      "id": "61d087b4-ca88-4f6e-a92c-4c1836e53d1b",
+      "id": "b8952701-3ece-41fc-93e6-d1040a350d27",
       "type": "score_opportunity",
       "status": "succeeded",
       "attempts": 1,
       "errorCode": null
     },
     {
-      "id": "5dc34ffb-29fd-4268-86a3-b19980d04d32",
+      "id": "ab069ada-9424-4cb6-8285-a0ac45aee991",
       "type": "score_opportunity",
       "status": "succeeded",
       "attempts": 1,
       "errorCode": null
     },
     {
-      "id": "276c129f-561a-4559-b934-aaf644ae234e",
+      "id": "7786291a-e235-462d-843e-f9f3ede67172",
       "type": "score_opportunity",
       "status": "succeeded",
       "attempts": 1,
@@ -246,17 +246,17 @@
   ],
   "agentRuns": [
     {
-      "id": "4c85af60-2557-4b1a-ab5c-da4346912fab",
+      "id": "3953cd16-9607-4f6c-9ce4-84ed9bbaaae4",
       "agent": "site-architect",
       "provider": "internal-blueprint",
       "model": "percentage-calculator@1.0.0",
       "promptVersion": "1.0.0",
       "status": "validated",
       "outputValid": true,
-      "durationMs": 6
+      "durationMs": 14
     },
     {
-      "id": "07371605-1f43-4c44-bae6-db177ed33112",
+      "id": "29f166c8-3d80-491f-a7b2-023c26ed8957",
       "agent": "opportunity-scoring",
       "provider": "mock",
       "model": "mock-deterministic-v1",
@@ -266,47 +266,7 @@
       "durationMs": 0
     },
     {
-      "id": "81b3e31a-094c-4dd2-9174-403e4bb40a26",
-      "agent": "opportunity-scoring",
-      "provider": "mock",
-      "model": "mock-deterministic-v1",
-      "promptVersion": "1.0.0",
-      "status": "validated",
-      "outputValid": true,
-      "durationMs": 0
-    },
-    {
-      "id": "dc59dc84-ec6d-4730-a405-61c5a34cf194",
-      "agent": "opportunity-scoring",
-      "provider": "mock",
-      "model": "mock-deterministic-v1",
-      "promptVersion": "1.0.0",
-      "status": "validated",
-      "outputValid": true,
-      "durationMs": 0
-    },
-    {
-      "id": "db412ba1-29f8-46e8-9140-4262f789d464",
-      "agent": "opportunity-scoring",
-      "provider": "mock",
-      "model": "mock-deterministic-v1",
-      "promptVersion": "1.0.0",
-      "status": "validated",
-      "outputValid": true,
-      "durationMs": 0
-    },
-    {
-      "id": "57975bd4-bbc7-4567-b1e2-4cb61e6dc2b5",
-      "agent": "opportunity-scoring",
-      "provider": "mock",
-      "model": "mock-deterministic-v1",
-      "promptVersion": "1.0.0",
-      "status": "validated",
-      "outputValid": true,
-      "durationMs": 0
-    },
-    {
-      "id": "ba3c546f-aae4-4852-ae7f-1c6b9d6b4a7e",
+      "id": "4c4802d8-3339-42c7-9d12-382bfc5515ac",
       "agent": "opportunity-scoring",
       "provider": "mock",
       "model": "mock-deterministic-v1",
@@ -314,13 +274,53 @@
       "status": "validated",
       "outputValid": true,
       "durationMs": 1
+    },
+    {
+      "id": "08dfcba4-258e-40c8-af4e-00630250da5b",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 1
+    },
+    {
+      "id": "3a1bfcc3-fcf2-47bd-85e5-a50993e77b0f",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 1
+    },
+    {
+      "id": "5697a59c-8243-41ea-81f2-9f3f18c00d15",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 0
+    },
+    {
+      "id": "255fb814-efb8-48fe-805a-05ece9ef924e",
+      "agent": "opportunity-scoring",
+      "provider": "mock",
+      "model": "mock-deterministic-v1",
+      "promptVersion": "1.0.0",
+      "status": "validated",
+      "outputValid": true,
+      "durationMs": 2
     }
   ],
   "estimatedCostUsd": 0,
   "steps": [
     {
       "step": "import_keywords",
-      "at": "2026-12-18T05:08:23.654Z",
+      "at": "2026-12-18T05:20:02.467Z",
       "detail": {
         "imported": 6,
         "skipped": 0,
@@ -329,7 +329,7 @@
     },
     {
       "step": "score",
-      "at": "2026-12-18T05:08:23.691Z",
+      "at": "2026-12-18T05:20:05.574Z",
       "detail": {
         "runs": [
           "succeeded"
@@ -340,15 +340,15 @@
     },
     {
       "step": "convert",
-      "at": "2026-12-18T05:08:23.723Z",
+      "at": "2026-12-18T05:20:21.021Z",
       "detail": {
-        "projectId": "0f4cea5b-1831-433b-bd16-024030b7f984",
-        "jobId": "f360023c-1eab-40b8-bc60-b550680b8569"
+        "projectId": "690c1446-7dc2-4e2c-a5da-2a1fdd31171a",
+        "jobId": "2ad5b1d8-4183-4f2a-8575-299e2243312e"
       }
     },
     {
       "step": "build_pipeline",
-      "at": "2026-12-18T05:08:30.184Z",
+      "at": "2026-12-18T05:20:47.413Z",
       "detail": [
         {
           "type": "build_project",

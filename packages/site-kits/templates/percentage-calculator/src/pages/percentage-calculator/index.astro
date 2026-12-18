@@ -6,11 +6,11 @@ import { faq } from '../../data/faq';
 import { pages } from '../../data/pages';
 import { site } from '../../data/site';
 
-const page = pages.find((p) => p.slug === '/percentage-calculator/');
+const page = pages.find((p) => p.slug === '/percentage-calculator');
 if (!page) throw new Error('calculator page metadata missing');
-const c = content['/percentage-calculator/'];
+const c = content['/percentage-calculator'];
 const base = (Astro.site ?? new URL('http://localhost:4321')).href.replace(/\/$/, '');
-const url = `${base}/percentage-calculator/`;
+const url = `${base}/percentage-calculator`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',

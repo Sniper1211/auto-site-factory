@@ -95,35 +95,35 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
     {
       id: 'claim-percent-definition',
       text: 'Percent means per hundred: 15% equals 15/100 or 0.15.',
-      pageSlug: '/guides/what-is-a-percentage/',
+      pageSlug: '/guides/what-is-a-percentage',
       evidenceIds: [PERCENTAGE_EVIDENCE_IDS.mathIsFun, PERCENTAGE_EVIDENCE_IDS.wikipedia],
       kind: 'fact',
     },
     {
       id: 'claim-percent-of',
       text: 'To find X percent of Y, multiply Y by X and divide by 100.',
-      pageSlug: '/percentage-calculator/',
+      pageSlug: '/percentage-calculator',
       evidenceIds: [PERCENTAGE_EVIDENCE_IDS.mathIsFun],
       kind: 'calculation',
     },
     {
       id: 'claim-percent-change',
       text: 'Percentage change equals (new − old) ÷ old × 100.',
-      pageSlug: '/guides/percentage-change/',
+      pageSlug: '/guides/percentage-change',
       evidenceIds: [PERCENTAGE_EVIDENCE_IDS.mathIsFun, PERCENTAGE_EVIDENCE_IDS.wikipedia],
       kind: 'calculation',
     },
     {
       id: 'claim-percentage-points',
       text: 'A move from 10% to 12% is 2 percentage points and a 20% relative increase.',
-      pageSlug: '/guides/percentage-change/',
+      pageSlug: '/guides/percentage-change',
       evidenceIds: [PERCENTAGE_EVIDENCE_IDS.wikipedia],
       kind: 'calculation',
     },
     {
       id: 'claim-no-tracking',
       text: 'Percent Calc collects no personal data and uses no cookies, analytics, or advertising.',
-      pageSlug: '/privacy/',
+      pageSlug: '/privacy',
       evidenceIds: [PERCENTAGE_EVIDENCE_IDS.selfAudit],
       kind: 'fact',
     },
@@ -158,7 +158,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       schemaTypes: ['WebSite'],
     }),
     page({
-      slug: '/percentage-calculator/',
+      slug: '/percentage-calculator',
       pageType: 'tool',
       title: 'Percentage Calculator: Three Ways to Solve Percent',
       metaDescription:
@@ -172,7 +172,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       evidence: [e1],
     }),
     page({
-      slug: '/guides/percentage-change/',
+      slug: '/guides/percentage-change',
       pageType: 'guide',
       title: 'Percentage Increase and Decrease, Explained',
       metaDescription:
@@ -185,7 +185,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       evidence: [e1, e2],
     }),
     page({
-      slug: '/guides/what-is-a-percentage/',
+      slug: '/guides/what-is-a-percentage',
       pageType: 'guide',
       title: 'What Is a Percentage? A Plain-English Guide',
       metaDescription:
@@ -198,7 +198,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       evidence: [e1, e2],
     }),
     page({
-      slug: '/about/',
+      slug: '/about',
       pageType: 'about',
       title: 'About Percent Calc — Who Runs This Tool',
       metaDescription:
@@ -209,7 +209,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       schemaTypes: ['WebPage'],
     }),
     page({
-      slug: '/contact/',
+      slug: '/contact',
       pageType: 'contact',
       title: 'Contact Percent Calc — Report a Problem',
       metaDescription:
@@ -220,7 +220,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       schemaTypes: ['WebPage'],
     }),
     page({
-      slug: '/privacy/',
+      slug: '/privacy',
       pageType: 'privacy',
       title: 'Privacy Policy — Percent Calc',
       metaDescription:
@@ -232,7 +232,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       evidence: [e3],
     }),
     page({
-      slug: '/terms/',
+      slug: '/terms',
       pageType: 'terms',
       title: 'Terms of Use — Percent Calc',
       metaDescription:
@@ -243,7 +243,7 @@ export function buildPercentageCalculatorSpec(ctx: PercentageCalculatorContext):
       schemaTypes: ['WebPage'],
     }),
     page({
-      slug: '/changelog/',
+      slug: '/changelog',
       pageType: 'changelog',
       title: 'Changelog — Percent Calc',
       metaDescription:

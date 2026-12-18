@@ -90,7 +90,10 @@ async function walk(dir: string, prefix = ''): Promise<string[]> {
 function fileToUrlPath(rel: string): string {
   if (rel === 'index.html') return '/';
   if (rel === '404.html') return '/404.html';
-  if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`;
+  if (rel.endsWith('/index.html')) {
+    const p = `/${rel.slice(0, -'index.html'.length)}`;
+    return p === '/' ? '/' : p.replace(/\/$/, '');
+  }
   return `/${rel}`;
 }
 
@@ -199,7 +202,7 @@ function resolveInternalResource(
   if (url.origin !== base.origin) return { kind: 'external' };
   let p = url.pathname;
   if (p.endsWith('/index.html')) p = p.slice(0, -'index.html'.length);
-  if (!p.endsWith('/') && !path.posix.extname(p)) p = `${p}/`;
+  if (p.length > 1) p = p.replace(/\/+$/, '');
   return { kind: 'internal', path: p };
 }
 
@@ -269,12 +272,12 @@ export async function collectSiteSnapshot(siteDir: string, baseUrl: string): Pro
       const resolved = resolveInternalResource(href, page.urlPath, baseUrl);
       if (resolved.kind !== 'internal' || !resolved.path) continue;
       const p = resolved.path;
-      if (p.endsWith('/')) {
-        const indexRel = `${p.slice(1)}index.html`;
-        if (!assetSet.has(indexRel) && !pages.some((x) => x.urlPath === p)) missingLocalResources.add(href);
-      } else if (!assetSet.has(p.slice(1))) {
-        missingLocalResources.add(href);
-      }
+      const known =
+        p === '/' ||
+        pages.some((x) => x.urlPath === p) ||
+        assetSet.has(p.slice(1)) ||
+        assetSet.has(p === '/' ? 'index.html' : `${p.slice(1)}/index.html`);
+      if (!known) missingLocalResources.add(href);
     }
   }
 

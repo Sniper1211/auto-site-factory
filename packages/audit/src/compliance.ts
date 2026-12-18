@@ -86,9 +86,9 @@ export async function runComplianceAudit(ctx: ComplianceAuditContext): Promise<A
   const pageByPath = new Map(snapshot.pages.map((p) => [p.urlPath, p]));
   const indexable = snapshot.pages.filter((p) => !p.isNoindex);
   const allText = indexable.map((p) => p.mainText).join('\n').toLowerCase();
-  const privacy = pageByPath.get('/privacy/');
-  const terms = pageByPath.get('/terms/');
-  const contact = pageByPath.get('/contact/');
+  const privacy = pageByPath.get('/privacy');
+  const terms = pageByPath.get('/terms');
+  const contact = pageByPath.get('/contact');
 
   // ---- COM-001 operator identity -------------------------------------------
   const operator = spec.operator;

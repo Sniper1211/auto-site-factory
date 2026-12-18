@@ -6,12 +6,12 @@ test.describe('Percent Calc core journeys', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toBeVisible();
     await page.getByRole('link', { name: 'Open the percentage calculator' }).click();
-    await expect(page).toHaveURL(/\/percentage-calculator\/$/);
+    await expect(page).toHaveURL(/\/percentage-calculator$/);
     await expect(page.locator('h1')).toHaveText('Solve a percentage problem');
   });
 
   test('X% of Y: 15% of 200 is 30', async ({ page }) => {
-    await page.goto('/percentage-calculator/');
+    await page.goto('/percentage-calculator');
     const form = page.locator('form[data-calc="percent-of"]');
     await form.locator('input[name="percent"]').fill('15');
     await form.locator('input[name="value"]').fill('200');
@@ -21,7 +21,7 @@ test.describe('Percent Calc core journeys', () => {
   });
 
   test('X is what percent of Y: 30 of 200 is 15%', async ({ page }) => {
-    await page.goto('/percentage-calculator/');
+    await page.goto('/percentage-calculator');
     const form = page.locator('form[data-calc="what-percent"]');
     await form.locator('input[name="part"]').fill('30');
     await form.locator('input[name="whole"]').fill('200');
@@ -30,7 +30,7 @@ test.describe('Percent Calc core journeys', () => {
   });
 
   test('percentage change: 200 to 250 is a 25% increase', async ({ page }) => {
-    await page.goto('/percentage-calculator/');
+    await page.goto('/percentage-calculator');
     const form = page.locator('form[data-calc="percent-change"]');
     await form.locator('input[name="from"]').fill('200');
     await form.locator('input[name="to"]').fill('250');
@@ -39,7 +39,7 @@ test.describe('Percent Calc core journeys', () => {
   });
 
   test('zero whole and zero starting value show an error, not a fake answer', async ({ page }) => {
-    await page.goto('/percentage-calculator/');
+    await page.goto('/percentage-calculator');
     const what = page.locator('form[data-calc="what-percent"]');
     await what.locator('input[name="part"]').fill('5');
     await what.locator('input[name="whole"]').fill('0');
@@ -54,7 +54,7 @@ test.describe('Percent Calc core journeys', () => {
   });
 
   test('empty inputs show a validation message', async ({ page }) => {
-    await page.goto('/percentage-calculator/');
+    await page.goto('/percentage-calculator');
     const form = page.locator('form[data-calc="percent-of"]');
     await form.locator('input[name="percent"]').fill('15');
     await form.getByRole('button').click();
@@ -71,17 +71,17 @@ test.describe('Percent Calc core journeys', () => {
 
   test('footer reaches About, Contact, Privacy and Terms', async ({ page }) => {
     await page.goto('/');
-    for (const path of ['/about/', '/contact/', '/privacy/', '/terms/']) {
+    for (const path of ['/about', '/contact', '/privacy', '/terms']) {
       await expect(page.locator(`footer a[href="${path}"]`).first()).toBeVisible();
     }
-    await page.locator('footer a[href="/privacy/"]').click();
-    await expect(page).toHaveURL(/\/privacy\/$/);
+    await page.locator('footer a[href="/privacy"]').click();
+    await expect(page).toHaveURL(/\/privacy$/);
     await expect(page.locator('h1')).toHaveText('Privacy policy');
   });
 
   test('SEO essentials are server-rendered', async ({ page }) => {
-    await page.goto('/percentage-calculator/');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/percentage-calculator\/$/);
+    await page.goto('/percentage-calculator');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/percentage-calculator$/);
     await expect(page.locator('h1')).toHaveCount(1);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description?.length).toBeGreaterThanOrEqual(120);

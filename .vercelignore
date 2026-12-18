@@ -1,0 +1,11 @@
+node_modules
+.next
+.data
+.git
+sites/*/node_modules
+sites/*/dist
+sites/*/.astro
+sites/*/.vercel
+sites/*/playwright-report
+sites/*/test-results
+apps/admin/.next

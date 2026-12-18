@@ -16,3 +16,5 @@ apps/admin/.next/
 sites/*/.astro/
 sites/*/dist/
 sites/*/node_modules/
+
+.vercel/

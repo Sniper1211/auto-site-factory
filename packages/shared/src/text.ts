@@ -43,9 +43,9 @@ export function siteDirectory(root: string, slug: string): string {
 export function normalizePageSlug(slug: string): string {
   let s = slug.trim().toLowerCase();
   if (!s.startsWith('/')) s = `/${s}`;
-  if (!s.endsWith('/')) s = `${s}/`;
   s = s.replace(/\/{2,}/g, '/');
-  return s;
+  if (s.length > 1) s = s.replace(/\/+$/, '');
+  return s || '/';
 }
 
 export function canonicalFor(baseUrl: string, pageSlug: string): string {

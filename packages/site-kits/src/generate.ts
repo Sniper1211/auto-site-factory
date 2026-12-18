@@ -186,11 +186,12 @@ export async function generatePercentageCalculatorSite(input: GenerateSiteInput)
     'astro.config.mjs': [
       "import { defineConfig } from 'astro/config';",
       '',
-      `const site = process.env.SITE_URL ?? ${JSON.stringify(baseUrl)};`,
+      'const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;',
+      `const site = process.env.SITE_URL ?? (vercelHost ? \`https://\${vercelHost}\` : ${JSON.stringify(baseUrl)});`,
       '',
       'export default defineConfig({',
       '  site,',
-      "  trailingSlash: 'always',",
+      "  trailingSlash: 'never',",
       "  output: 'static',",
       "  build: { format: 'directory' },",
       '});',
@@ -201,6 +202,25 @@ export async function generatePercentageCalculatorSite(input: GenerateSiteInput)
         extends: 'astro/tsconfigs/strict',
         include: ['.astro/types.d.ts', '**/*'],
         exclude: ['dist'],
+      },
+      null,
+      2,
+    ),
+    'vercel.json': JSON.stringify(
+      {
+        framework: 'astro',
+        buildCommand: 'npm run build',
+        headers: [
+          {
+            source: '/(.*)',
+            headers: [
+              { key: 'X-Content-Type-Options', value: 'nosniff' },
+              { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+              { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+              { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+            ],
+          },
+        ],
       },
       null,
       2,
@@ -239,7 +259,7 @@ export async function generatePercentageCalculatorSite(input: GenerateSiteInput)
       null,
       2,
     ),
-    '.gitignore': 'node_modules/\ndist/\n.astro/\ntest-results/\nplaywright-report/\n',
+    '.gitignore': 'node_modules/\ndist/\n.astro/\ntest-results/\nplaywright-report/\n.vercel\n.env*\n',
   };
 
   for (const [relPath, text] of Object.entries(files)) {

@@ -14,6 +14,7 @@ import {
   agentRuns,
   audits,
   createPgliteDatabase,
+  databaseFromEnv,
   enqueueJob,
   getOrCreateDefaultWorkspace,
   jobs,
@@ -38,12 +39,18 @@ process.env.LLM_PROVIDER = 'mock';
 process.env.LLM_API_KEY = '';
 
 const root = findRepoRoot();
-const dataDir = path.join(root, '.data', 'demo-pglite');
-if (!dataDir.startsWith(path.join(root, '.data') + path.sep)) throw new Error('unsafe demo data path');
-await rm(dataDir, { recursive: true, force: true });
-await mkdir(path.dirname(dataDir), { recursive: true });
-
-const handle = await createPgliteDatabase(dataDir);
+const useDatabaseUrl = process.env.DEMO_USE_DATABASE_URL === '1' && Boolean(process.env.DATABASE_URL);
+let handle;
+if (useDatabaseUrl) {
+  handle = await databaseFromEnv();
+  console.log('Using DATABASE_URL (PostgreSQL) for demo pipeline');
+} else {
+  const dataDir = path.join(root, '.data', 'demo-pglite');
+  if (!dataDir.startsWith(path.join(root, '.data') + path.sep)) throw new Error('unsafe demo data path');
+  await rm(dataDir, { recursive: true, force: true });
+  await mkdir(path.dirname(dataDir), { recursive: true });
+  handle = await createPgliteDatabase(dataDir);
+}
 const db = handle.db;
 
 const operatorName = process.env.OPERATOR_NAME ?? 'Auto Site Factory Demo';

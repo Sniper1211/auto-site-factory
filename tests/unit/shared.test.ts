@@ -91,14 +91,14 @@ describe('text and URL helpers', () => {
     expect(slugify('!!!')).toBe('site');
   });
   it('normalizes page slugs with trailing slash', () => {
-    expect(normalizePageSlug('about')).toBe('/about/');
-    expect(normalizePageSlug('/about')).toBe('/about/');
+    expect(normalizePageSlug('about')).toBe('/about');
+    expect(normalizePageSlug('/about')).toBe('/about');
     expect(normalizePageSlug('/')).toBe('/');
-    expect(normalizePageSlug('/Guides/Percentage-Change')).toBe('/guides/percentage-change/');
+    expect(normalizePageSlug('/Guides/Percentage-Change')).toBe('/guides/percentage-change');
   });
   it('builds canonical urls', () => {
-    expect(canonicalFor('https://example.com/', '/percentage-calculator/')).toBe(
-      'https://example.com/percentage-calculator/',
+    expect(canonicalFor('https://example.com/', '/percentage-calculator')).toBe(
+      'https://example.com/percentage-calculator',
     );
     expect(canonicalFor('https://example.com', '/')).toBe('https://example.com/');
   });

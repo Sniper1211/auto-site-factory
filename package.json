@@ -24,13 +24,13 @@
     "test:unit": "vitest run --config vitest.unit.config.ts",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:e2e": "npm run test:e2e --workspace @asf/site-percentage-calculator",
-    "test:all": "npm run test:unit && npm run test:integration",
+    "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e",
     "db:migrate": "tsx scripts/db-migrate.ts",
     "db:seed": "tsx scripts/db-seed.ts",
     "demo": "tsx scripts/demo.ts",
     "demo:verify": "tsx scripts/demo-verify.ts",
     "worker:once": "tsx scripts/worker-once.ts",
-    "db:local": "tsx scripts/local-db.ts"
+    "smoke:admin": "tsx scripts/smoke-admin.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

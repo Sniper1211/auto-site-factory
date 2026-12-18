@@ -6,7 +6,7 @@ import { site } from '../data/site';
 
 export function getStaticPaths() {
   return pages
-    .filter((p) => p.slug !== '/' && p.slug !== '/percentage-calculator/')
+    .filter((p) => p.slug !== '/' && p.slug !== '/percentage-calculator')
     .map((p) => ({
       params: { slug: p.slug.replace(/^\/|\/$/g, '') },
       props: { page: p },

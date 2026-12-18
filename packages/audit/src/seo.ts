@@ -86,7 +86,7 @@ function pageLinks(page: SnapshotPage, baseUrl: string, known: Set<string>): str
       if (url.origin !== base.origin) continue;
       let p = url.pathname;
       if (p.endsWith('/index.html')) p = p.slice(0, -'index.html'.length);
-      if (!p.endsWith('/') && !p.includes('.')) p = `${p}/`;
+      if (p.length > 1) p = p.replace(/\/+$/, '');
       if (known.has(p)) out.add(p);
     } catch {
       // ignore malformed hrefs; they surface in the broken-link check

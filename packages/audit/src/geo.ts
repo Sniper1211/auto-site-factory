@@ -126,8 +126,8 @@ export function runGeoAudit(ctx: GeoAuditContext): AuditResult {
   );
 
   // ---- GEO-005: author / operator / contact --------------------------------
-  const aboutPage = pageByPath.get('/about/');
-  const contactPage = pageByPath.get('/contact/');
+  const aboutPage = pageByPath.get('/about');
+  const contactPage = pageByPath.get('/contact');
   const operatorInAbout = Boolean(operator && aboutPage && aboutPage.mainText.includes(operator.name));
   const operatorInFooter = Boolean(operator && snapshot.pages.some((p) => p.html.includes(operator.name)));
   const contactUrlVisible = Boolean(operator?.contactUrl && contactPage?.html.includes(operator.contactUrl));

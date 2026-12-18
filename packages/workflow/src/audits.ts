@@ -82,7 +82,7 @@ export async function syncPagesFromSpec(
   for (const p of spec.pages) {
     const snap = pageByPath.get(p.slug);
     const contentHash = snap ? createHash('sha256').update(snap.html).digest('hex') : null;
-    const distFile = p.slug === '/' ? 'index.html' : `${p.slug.slice(1)}index.html`;
+    const distFile = p.slug === '/' ? 'index.html' : `${p.slug.slice(1)}/index.html`;
     const briefObj = (project.brief ?? {}) as Record<string, unknown>;
     const baseForCanonical = snapshot?.baseUrl ?? (typeof briefObj.site_url === 'string' ? briefObj.site_url : '');
     const values = {
