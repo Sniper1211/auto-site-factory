@@ -17,6 +17,7 @@ Preview E2E → 发布门禁 → GitHub PR → Vercel → 记录可追溯的部�
 | 集成测试 | `22 passed`（queue lease、状态机、RLS、全链路 pipeline） |
 | 站点 E2E | Playwright 桌面+移动 `18 passed`（含 404、canonical、TDK、FAQ JSON-LD） |
 | 已上线 Demo 站点 | <https://percentage-calculator-three-steel.vercel.app> |
+| 已上线 Admin 控制台 | <https://auto-site-factory-admin.vercel.app>（Neon Postgres；浏览器实测登录 → 总览 200；Vercel 机器人校验对 curl 返回 403，真实浏览器可通过） |
 | 线上 SEO 体检 | `37 PASS / 3 WARN / 0 FAIL`，评分 94/100（见 SEO 复核卡） |
 | CI | GitHub Actions `validate`（lint/typecheck/unit/build）；PR 触发 `e2e` |
 

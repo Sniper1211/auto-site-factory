@@ -5,7 +5,7 @@
 | 组件 | 状态 | 地址 |
 |---|---|---|
 | Demo 站点（Vercel，root = sites/percentage-calculator） | ✅ 已上线 | https://percentage-calculator-three-steel.vercel.app |
-| Admin（Vercel，root = apps/admin） | 已建项目 + Neon 数据库 + 环境变量；见下文“Admin 发布” | 成功后的 Production URL 写入完成记录 |
+| Admin（Vercel，root = apps/admin） | ✅ 已上线；Neon Postgres + 环境变量；Playwright 真实浏览器登录 → 总览 → `/api/v1/projects` 200 已验 | https://auto-site-factory-admin.vercel.app |
 | Neon PostgreSQL（Vercel Marketplace，free） | ✅ 已建：`asf-db`，连接 `auto-site-factory-admin`；migration 已应用，demo pipeline 已跑通 | — |
 | GitHub 主仓库 | ✅ https://github.com/Sniper1211/auto-site-factory（public） | CI 见 Actions |
 | Worker | 本地 Node 进程，无常驻托管 | — |
@@ -74,8 +74,11 @@ npx vercel deploy --prod --yes
 - 根目录有 `.vercelignore`，避免把 `.data` / `.next` / `node_modules` / 站点构建产物传上去。
 - `next build` 依赖 admin package.json 中的 `tailwindcss` 与 `@tailwindcss/postcss`（已列为 dependency，
   否则 Vercel 上出现 `Cannot find module '@tailwindcss/postcss'`）。
-- 部署后验证：`curl https://<admin>/api/v1/health` → `{status:"ok",database:"up"}`；
-  未登录 `GET /api/v1/projects` → 401；`/login` 页面可 POST 登录。
+- 部署后验证（真实浏览器，不是 curl）：Playwright 打开 `/login` → 填 `ADMIN_EMAIL`/`ADMIN_PASSWORD` → 进入 `/` 看到「总览」与「网站项目」；
+  页面内 `fetch('/api/v1/projects')` → 200 且 `status=release_ready`。
+  注意：Vercel 的 **Security Checkpoint** 对 curl 返回 403 challenge HTML（浏览器会通过）；
+  `Deployment protection`（Vercel Authentication）已关闭，改由应用自己的 admin 登录保护。
+  若用 curl 验证 API，可用 `vercel curl <url> ...` 或加 `x-vercel-protection-bypass`（本项目已生成 automation bypass secret）。
 - 函数运行在 Node.js runtime（`export const runtime='nodejs'`）。
 - 若不配 Vercel Marketplace DB，也可用自建/其它托管 PostgreSQL，只要 `DATABASE_URL` 可达。
 

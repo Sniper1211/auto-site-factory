@@ -9,6 +9,7 @@
 19 个计算器单测 + Astro build → SEO/GEO/compliance 审计均 100 分 → Preview HTTP 冒烟 +
 Playwright desktop/mobile 18 用例 → `release_ready` → 发布门禁 `allowed:true`。
 站点已真实部署到 Vercel：<https://percentage-calculator-three-steel.vercel.app>；
+Admin 已上线：<https://auto-site-factory-admin.vercel.app>（Neon Postgres，浏览器实测登录与 API 200）；
 SEO Playbook 线上体检 37 PASS / 3 WARN / **0 FAIL**，94/100（见 `docs/SEO_AUDIT.md`）。
 
 ## 2. 里程碑完成情况
@@ -97,9 +98,9 @@ SEO Playbook 线上体检 37 PASS / 3 WARN / **0 FAIL**，94/100（见 `docs/SEO
 3. **Vercel Git Integration**：需要在 Vercel Dashboard 把 `percentage-calculator` 与 GitHub 仓库连接，
    Root Directory=`sites/percentage-calculator`、Production Branch=`main`；之后 `release` PR → Preview。
    当前站点通过 CLI 手动部署；每次重新生成会清掉 `.vercel` 链接目录（gitignore），需重 link。
-4. **Admin 线上部署**：Neon 数据库、env 与 admin project 已建；若构建部署仍失败，查看
-   `vercel inspect <url> --logs`（曾修复 Tailwind deps 与 rootDirectory 两项）。本地 Admin 已通过真实
-   HTTP 冒烟（health 200、login 200、401、dashboard、API）。
+4. **Admin 线上部署**：✅ 已上线 https://auto-site-factory-admin.vercel.app 。已修复 Vercel 构建的 3 个问题：
+   Tailwind deps → 加 admin dependencies；TypeScript/@types → 加 admin dependencies；monorepo rootDirectory →
+   设为 apps/admin 并从仓库根 deploy。真实浏览器登录 + 总览 + API 200 已验。
 5. **Cloudflare DNS 自动写记录**、**M6 指标连接器**、**M7 多站点自动项目** 未实现。
 6. 每站独立的 Vercel 项目自动化创建未实现；当前一个 demo 站。
 7. Worker 容器化就绪度：仅 Node 进程启动；无 Dockerfile/健康探针（可补）。
