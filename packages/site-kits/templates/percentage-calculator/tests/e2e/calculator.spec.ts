@@ -62,7 +62,7 @@ test.describe('Percent Calc core journeys', () => {
   });
 
   test('unknown URLs return a real 404 with noindex', async ({ request }) => {
-    const response = await request.get('/this-page-does-not-exist/');
+    const response = await request.get('/this-page-does-not-exist');
     expect(response.status()).toBe(404);
     const html = await response.text();
     expect(html).toContain('noindex');
