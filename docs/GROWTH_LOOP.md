@@ -78,6 +78,7 @@ en-US 关键词 + 英文主站 + `/zh` 中文附页 → pass；若想主站中�
 - 新样式：导航末尾的轻量 **EN / 中文** 文本切换（当前语言加粗、另一语言为链接），
   用一条细分隔线与导航分隔；移动端自动去掉分隔线；无 `border-radius` 胶囊、无突兀底色。
 - 分类 `a.lang-switch` 仍保留在跨语言链接上（E2E 与 hreflang 测试依赖不变）。
+- 截图证据：`docs/evidence/lang-toggle-en.png`、`docs/evidence/lang-toggle-zh.png`（生产站 1280px 头部裁切）。
 - 修改位于 `packages/site-kits/templates/percentage-calculator/src/components/SiteHeader.astro` 与
   `src/styles/global.css`，由生成器写进每个站点 → 属于整个建站系统，而不是手改某一个站。
 
