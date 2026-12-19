@@ -69,6 +69,39 @@ export default async function DashboardPage() {
         </Link>
       </div>
 
+      <details className="card border-teal-200 bg-teal-50 p-5" open>
+        <summary className="cursor-pointer text-base font-semibold text-teal-900">
+          第一次用？按这四步走（点这里可以收起）
+        </summary>
+        <ol className="mt-3 grid gap-2 text-sm md:grid-cols-4">
+          <li className="rounded-lg bg-white p-3">
+            <div className="text-xs font-semibold text-teal-700">第 1 步</div>
+            <Link href="/opportunities" className="font-semibold text-teal-900 hover:underline">去「机会研究」选词 →</Link>
+            <p className="mt-1 text-xs text-slate-500">看已有 6 个样例词，或在下方粘 CSV 导入新词，然后点「评分」。</p>
+          </li>
+          <li className="rounded-lg bg-white p-3">
+            <div className="text-xs font-semibold text-teal-700">第 2 步</div>
+            <Link href="/opportunities" className="font-semibold text-teal-900 hover:underline">点入选的词 → 转为项目 →</Link>
+            <p className="mt-1 text-xs text-slate-500">只有「入选 / shortlist」且数据完整的词才能转。项目建好会出现在「网站项目」。</p>
+          </li>
+          <li className="rounded-lg bg-white p-3">
+            <div className="text-xs font-semibold text-teal-700">第 3 步</div>
+            <Link href="/projects" className="font-semibold text-teal-900 hover:underline">打开项目 → 点「开始构建」→</Link>
+            <p className="mt-1 text-xs text-slate-500">系统自动生成站点、审计、跑 E2E；全通过状态变成 release_ready。</p>
+          </li>
+          <li className="rounded-lg bg-white p-3">
+            <div className="text-xs font-semibold text-teal-700">第 4 步</div>
+            <Link href="/growth" className="font-semibold text-teal-900 hover:underline">去「增长」看上线结果 →</Link>
+            <p className="mt-1 text-xs text-slate-500">发布后把 GSC / 分析 / 爬虫数据粘进去；没数据会显示「未接入」。</p>
+          </li>
+        </ol>
+        <p className="mt-3 text-xs text-slate-600">
+          ⚠️ 点了按钮但任务一直排队？这个后台只负责排队，真正干活的是另一个 <strong>Worker</strong> 进程——没有它，按钮不会真正执行。
+          线上后台的 Worker 没有部署；要完整走一遍，请在项目目录开一个终端运行 <code>npm run worker:dev</code>（本地用 <code>npm run dev</code> 开后台）。
+          <Link href="/help" className="ml-1 font-semibold text-teal-800 underline">看完整使用说明 →</Link>
+        </p>
+      </details>
+
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map((c) => (
           <div key={c.label} className="card p-4">

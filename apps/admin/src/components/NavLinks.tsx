@@ -11,6 +11,7 @@ const ITEMS = [
   { href: '/seo', label: 'SEO & GEO' },
   { href: '/growth', label: '增长' },
   { href: '/automation', label: '自动化' },
+  { href: '/help', label: '使用说明' },
 ];
 
 export default function NavLinks() {
